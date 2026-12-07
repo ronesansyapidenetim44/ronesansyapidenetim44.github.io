@@ -351,16 +351,9 @@ footer{background:#0b1620}
           <ellipse cx="320" cy="340" rx="330" ry="330" fill="url(#halo)"/>
           <g id="waves" class="part" style="--t:.4s"></g>
           <path d="M0 626H640" stroke="#d9b567" stroke-width="2.4" opacity=".9" class="part" style="--t:.4s"/>
-          <!-- peyzaj -->
-          <g class="part" style="--t:.6s">
-            <path d="M12 626V594M628 626V594M345 626V600" stroke="#3d5681" stroke-width="2.4"/>
-            <circle cx="12" cy="584" r="12" fill="#1f3a42"/><circle cx="628" cy="584" r="12" fill="#1f3a42"/>
-          </g>
           <!-- uzun podyum -->
           <g class="part" style="--t:.8s">
             <path d="M24 626Q24 572 320 564Q616 572 616 626Z" fill="url(#pod)" stroke="#8aa4cf" stroke-width="1.6"/>
-            <path d="M52 602Q320 578 588 602" fill="none" stroke="#f0d58f" stroke-width="2.4" opacity=".8"/>
-            <path d="M80 616Q320 598 560 616" fill="none" stroke="#f0d58f" stroke-width="1.6" opacity=".45"/>
           </g>
           <g id="towers"></g>
           <!-- giriş (orta kule) -->
@@ -368,7 +361,7 @@ footer{background:#0b1620}
             <path d="M208 626V592Q250 562 292 592V626Z" fill="#f0d58f" opacity=".9"/>
             <path d="M229 580V626M250 570V626M271 580V626" stroke="#7a5d1b" stroke-width="1.6"/>
           </g>
-          <text x="320" y="724" text-anchor="middle" class="qcap part" style="--t:2.2s">Zemin sarsılsa da yapı yerinde durur</text>
+          <text x="320" y="724" text-anchor="middle" class="qcap part" style="--t:2.2s">Zemin sarsılır, titizlikle denetlenen yapı ayakta kalır</text>
           <g class="scanner"><rect x="0" y="-36" width="640" height="36" fill="url(#scan)"/><path d="M0 0H640" stroke="#f0d58f" stroke-width="2.6"/></g>
         </svg>
         <div class="chk" role="list">
@@ -587,9 +580,9 @@ footer{background:#0b1620}
     var defs=svg.querySelector('defs'),root=document.getElementById('towers');
     function tFor(yc){return 1.8+(640-yc)/(640-66)*5.8}
     var T=[
-      {id:'c',cx:78,fl:6,fh:52,cols:6,fill:'url(#glassW)',hw:function(u){return 50+7*Math.sin(Math.PI*(.1+.8*u))-4*u},crown:'ring',delay:.9},
-      {id:'b',cx:500,fl:10,fh:50,cols:6,fill:'url(#glassG)',hw:function(u){return 62-24*Math.pow(u,1.1)+5*Math.sin(Math.PI*u)},crown:'needle',delay:1.1},
-      {id:'a',cx:250,fl:8,fh:60,cols:8,fill:'url(#glass)',hw:function(u){return 92+18*Math.sin(Math.PI*(.1+.8*u))-12*u},crown:'sail',delay:1}
+      {id:'c',cx:78,fl:6,fh:52,cols:5,fill:'url(#glassW)',hw:function(u){return 50+7*Math.sin(Math.PI*(.1+.8*u))-4*u},crown:'ring',delay:.9},
+      {id:'b',cx:500,fl:10,fh:50,cols:5,fill:'url(#glassG)',hw:function(u){return 62-24*Math.pow(u,1.1)+5*Math.sin(Math.PI*u)},crown:'needle',delay:1.1},
+      {id:'a',cx:250,fl:8,fh:60,cols:6,fill:'url(#glass)',hw:function(u){return 92+18*Math.sin(Math.PI*(.1+.8*u))-12*u},crown:'sail',delay:1}
     ];
     T.forEach(function(t){
       var H=t.fl*t.fh,top=BASE-H,CX=t.cx,g=mk('g',{},root);
@@ -599,21 +592,21 @@ footer{background:#0b1620}
       var cp=mk('clipPath',{id:'bc'+t.id},defs);mk('path',{d:d},cp);
       var body=mk('g',{'class':'part'},g);body.style.setProperty('--t',t.delay+'s');
       mk('path',{d:d,fill:t.fill,stroke:'#9bb3da','stroke-width':1.6},body);
-      mk('path',{d:'M'+L.join('L'),fill:'none',stroke:'#f0d58f','stroke-width':3,opacity:.85},body);
-      mk('path',{d:'M'+R.slice().reverse().join('L'),fill:'none',stroke:'#f0d58f','stroke-width':3,opacity:.85},body);
+      mk('path',{d:'M'+L.join('L'),fill:'none',stroke:'#f0d58f','stroke-width':1.8,opacity:.7},body);
+      mk('path',{d:'M'+R.slice().reverse().join('L'),fill:'none',stroke:'#f0d58f','stroke-width':1.8,opacity:.7},body);
       var panes=mk('g',{'clip-path':'url(#bc'+t.id+')'},g),lines=mk('g',{},g),checks=mk('g',{},g);
       var sh=mk('rect',{x:CX-hw(BASE)-6,y:top,width:2*hw(BASE)+12,height:H,fill:'url(#refl)','clip-path':'url(#bc'+t.id+')','class':'part'},g);sh.style.setProperty('--t','1.4s');
       var span=Math.PI*.84;
       for(var f=0;f<t.fl;f++){
         var ft=BASE-(f+1)*t.fh,yc=ft+t.fh/2,tm=tFor(yc),h=hw(yc),sag=function(x){return 6*(1-Math.pow((x-CX)/h,2))};
         for(var c=0;c<t.cols;c++){
-          var th0=-span/2+span*c/t.cols,th1=-span/2+span*(c+1)/t.cols,x0=CX+h*Math.sin(th0),x1=CX+h*Math.sin(th1),pw=x1-x0,mid=(x0+x1)/2,lit=Math.random()<.6;
+          var th0=-span/2+span*c/t.cols,th1=-span/2+span*(c+1)/t.cols,x0=CX+h*Math.sin(th0),x1=CX+h*Math.sin(th1),pw=x1-x0,mid=(x0+x1)/2,lit=Math.random()<.4;
           var r=mk('rect',{x:(x0+pw*.1).toFixed(1),y:(ft+9+sag(mid)).toFixed(1),width:(pw*.8).toFixed(1),height:t.fh-21,rx:1.5,'class':'pn'+(lit?' l':'')},panes);
           if(lit)r.style.setProperty('--t',(tm+Math.random()*.5).toFixed(2)+'s');
-          if(c>0)mk('path',{d:'M'+x0.toFixed(1)+' '+(ft+sag(x0)).toFixed(1)+'V'+(ft+t.fh+sag(x0)).toFixed(1),'class':'ln',opacity:.4},lines);
         }
         var hh=hw(ft+t.fh);
-        mk('path',{d:'M'+(CX-hh-6)+' '+(ft+t.fh-4)+'Q'+CX+' '+(ft+t.fh+9)+' '+(CX+hh+6)+' '+(ft+t.fh-4),'class':'bal',fill:'none'},lines);
+        mk('path',{d:'M'+(CX-hh-3)+' '+(ft+t.fh-3)+'Q'+CX+' '+(ft+t.fh+7)+' '+(CX+hh+3)+' '+(ft+t.fh-3),fill:'none',stroke:'rgba(240,213,143,.55)','stroke-width':1.4},lines);
+        if(t.id!=='a')continue;
         var gx=CX+h*Math.sin(span/2)-3,ck=mk('g',{'class':'ck',transform:'translate('+gx.toFixed(1)+' '+(ft+t.fh-20)+')'},checks);ck.style.setProperty('--t',tm.toFixed(2)+'s');
         mk('circle',{r:t.id==='a'?10.5:9,fill:'#16233a',stroke:'#d9b567','stroke-width':2},ck);
         mk('path',{d:'M-4 0L-1.300 3.500L4.500 -3.500',fill:'none',stroke:'#e8c778','stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round'},ck);
@@ -630,8 +623,6 @@ footer{background:#0b1620}
     mk('clipPath',{id:'sclip'},defs).appendChild(document.createElementNS(NS,'rect')).setAttribute('width','640');
     var cpr=defs.querySelector('#sclip rect');cpr.setAttribute('y','634');cpr.setAttribute('height','72');
     mk('rect',{x:0,y:634,width:640,height:72,rx:10,fill:'#0b1524',stroke:'rgba(240,213,143,.35)','stroke-width':1.2},waves);
-    for(var gx=40;gx<640;gx+=40)mk('path',{d:'M'+gx+' 634V706',stroke:'rgba(255,255,255,.07)','stroke-width':1},waves);
-    for(var gy=652;gy<706;gy+=18)mk('path',{d:'M0 '+gy+'H640',stroke:'rgba(255,255,255,.07)','stroke-width':1},waves);
     mk('path',{d:'M0 670H640',stroke:'rgba(240,213,143,.3)','stroke-width':1,'stroke-dasharray':'4 5'},waves);
     var sg=mk('g',{'clip-path':'url(#sclip)'},waves),tr=mk('g',{'class':'wv2'},sg);
     function rnd(n){var x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
@@ -643,7 +634,7 @@ footer{background:#0b1620}
     }
     mk('path',{d:pts,fill:'none',stroke:'#f0d58f','stroke-width':1.6,'stroke-linejoin':'round'},tr);
     var lb=mk('text',{x:14,y:650,'class':'slab'},waves);lb.textContent='ZEMİN HAREKETİ';
-    var lb2=mk('text',{x:626,y:650,'text-anchor':'end','class':'slab ok2'},waves);lb2.textContent='YAPI SABİT';
+    var lb2=mk('text',{x:626,y:650,'text-anchor':'end','class':'slab ok2'},waves);lb2.textContent='BİNA SABİT';
   })();
 (function(){
   var h=document.getElementById('hdr');
