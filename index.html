@@ -229,7 +229,7 @@ section{padding:104px 0}
 @keyframes lighton{to{opacity:.92}}
 .st{animation:qk .34s ease-in-out infinite alternate}.s2{animation-duration:.41s;animation-direction:alternate-reverse}.s3{animation-duration:.3s}.s4{animation-duration:.46s;animation-direction:alternate-reverse}
 .ring{transform-box:fill-box;transform-origin:center;animation:rg 3.3s ease-out infinite;opacity:0}@keyframes rg{0%{transform:scale(1);opacity:.9}100%{transform:scale(20);opacity:0}}
-@keyframes qk{from{transform:translateX(-9px)}to{transform:translateX(9px)}}
+@keyframes qk{from{transform:translateX(-6px)}to{transform:translateX(6px)}}
 .qcap{font:600 12.5px Manrope,sans-serif;letter-spacing:.04em;fill:#e8c778}
 .slab{font:700 9.5px Manrope,sans-serif;letter-spacing:.14em;fill:#9fb0cc}.ok2{fill:#7fd1b0}
 .wv2{animation:wvs 7s linear infinite}@keyframes wvs{to{transform:translateX(-640px)}}
@@ -340,7 +340,7 @@ footer{background:#0b1620}
       </div>
 
       <div class="insp">
-        <svg class="bld" viewBox="0 0 520 800" role="img" aria-label="Geniş, modern bir rezidans binası; altında kaya katmanları sarsılırken bina yerinde sabit" xmlns="http://www.w3.org/2000/svg">
+        <svg class="bld" viewBox="0 0 520 800" role="img" aria-label="Fütüristik kuleler; altında kaya katmanları sarsılırken yapı yerinde sabit" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a84c2"/><stop offset=".5" stop-color="#2a4777"/><stop offset="1" stop-color="#16294a"/></linearGradient>
             <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b567" stop-opacity="0"/><stop offset="1" stop-color="#f0d58f" stop-opacity=".6"/></linearGradient>
@@ -353,14 +353,13 @@ footer{background:#0b1620}
           <g id="bldg"></g>
           <!-- yeraltı: kaya katmanları -->
           <g clip-path="url(#gclip)" class="part" style="--t:.5s">
-            <g class="st s1"><path d="M-30 612Q40 604 110 612T250 612T390 612T550 612V650H-30Z" fill="#4a4f6e" stroke="#f0d58f" stroke-opacity=".6" stroke-width="1.6"/><g id="r1"></g></g>
-            <g class="st s2"><path d="M-30 650Q60 642 130 650T270 650T410 650T550 650V692H-30Z" fill="#3a3f5c" stroke="#f0d58f" stroke-opacity=".4" stroke-width="1.6"/><g id="r2"></g></g>
-            <g class="st s3"><path d="M-30 692Q50 684 120 692T260 692T400 692T550 692V732H-30Z" fill="#2d3250" stroke="#f0d58f" stroke-opacity=".3" stroke-width="1.6"/><g id="r3"></g></g>
-            <g class="st s4"><path d="M-30 732Q50 726 120 732T260 732T400 732T550 732V790H-30Z" fill="#212640"/><g id="r4"></g></g>
+            <g class="st s1"><path d="M-30 612Q40 606 110 612T250 612T390 612T550 612V656H-30Z" fill="#4a4f6e" stroke="#f0d58f" stroke-opacity=".6" stroke-width="1.6"/><g id="r1"></g></g>
+            <g class="st s2"><path d="M-30 656Q60 650 130 656T270 656T410 656T550 656V706H-30Z" fill="#3a3f5c" stroke="#f0d58f" stroke-opacity=".4" stroke-width="1.6"/><g id="r2"></g></g>
+            <g class="st s3"><path d="M-30 706Q50 700 120 706T260 706T400 706T550 706V790H-30Z" fill="#2d3250"/><g id="r3"></g></g>
             <g id="rings"></g>
           </g>
           <rect x="34" y="598" width="452" height="12" rx="3" fill="#d9b567" class="part" style="--t:.7s"/>
-          <text x="260" y="790" text-anchor="middle" class="qcap part" style="--t:2.2s">Sarsılan zemin, sarsılmayan yapı.</text>
+          <text x="260" y="790" text-anchor="middle" class="qcap part" style="--t:2.2s">Sarsılan zemin, sağlam yapı.</text>
           <g class="scanner"><rect x="0" y="-36" width="520" height="36" fill="url(#scan)"/><path d="M0 0H520" stroke="#f0d58f" stroke-width="2.6"/></g>
         </svg>
         <div class="chk" role="list">
@@ -577,44 +576,51 @@ footer{background:#0b1620}
     function mk(n,at,p){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);p.appendChild(e);return e}
     function rnd(n){var x=Math.sin(n*91.7)*43758.5453;return x-Math.floor(x)}
     var root=document.getElementById('bldg');if(!root)return;
+    var defs=root.ownerSVGElement.querySelector('defs');
     function tFor(yc){return 1.8+(660-yc)/(660-66)*5.8}
-    var X0=54,X1=466,W=X1-X0,GY=598,FL=8,FH=56,TOP=GY-FL*FH,BAYX=X1-112,COLS=10;
-    var g=mk('g',{'class':'part'},root);g.style.setProperty('--t','.9s');
-    /* ana gövde ve yüksek kanat */
-    mk('rect',{x:BAYX,y:TOP-2*FH,width:112,height:2*FH+4,fill:'url(#gl)',stroke:'#8aa4cf','stroke-width':1.4},g);
-    mk('rect',{x:X0,y:TOP,width:W,height:FL*FH,fill:'url(#gl)',stroke:'#8aa4cf','stroke-width':1.4},g);
-    var panes=mk('g',{},root),slabs=mk('g',{'class':'part'},root);slabs.style.setProperty('--t','1.2s');var checks=mk('g',{},root);
-    var cw=W/COLS;
-    for(var f=0;f<FL+2;f++){
-      var ft=GY-(f+1)*FH,yc=ft+FH/2,tm=tFor(yc),c0=f<FL?0:COLS-3,sx=f<FL?X0:BAYX;
-      for(var c=c0;c<COLS;c++){
-        var lit=rnd(f*13+c)<.56,r=mk('rect',{x:X0+c*cw+5,y:ft+14,width:cw-10,height:FH-24,rx:1.5,'class':'pn'+(lit?' l':'')},panes);
-        if(lit)r.style.setProperty('--t',(tm+rnd(f*7+c)*.5).toFixed(2)+'s');
+    var GY=598;
+    function tower(id,d,x0,x1,y0,seed,edge,t0){
+      var cp=mk('clipPath',{id:id},defs);mk('path',{d:d},cp);
+      var g=mk('g',{'class':'part'},root);g.style.setProperty('--t',t0);
+      mk('path',{d:d,fill:'url(#gl)'},g);
+      var pg=mk('g',{'clip-path':'url(#'+id+')'},g),n=0;
+      for(var y=GY-24;y>y0;y-=20){
+        mk('rect',{x:x0,y:y+15,width:x1-x0,height:1.2,fill:'#9fb6dc',opacity:.28},pg);
+        for(var x=x0+3;x<x1;x+=17){
+          n++;var lit=rnd(seed+n)<.52,r=mk('rect',{x:x,y:y,width:12,height:10,rx:1.5,'class':'pn'+(lit?' l':'')},pg);
+          if(lit)r.style.setProperty('--t',(tFor(y)+rnd(seed+n*3)*.5).toFixed(2)+'s');
+        }
       }
-      mk('rect',{x:sx-10,y:ft-1,width:(f<FL?W:112)+20,height:6,fill:'url(#slab)'},slabs);
-      if(f<FL&&f%2===0){mk('rect',{x:X0-26,y:ft+14,width:26,height:FH-16,fill:'rgba(240,213,143,.14)',stroke:'#cdd8ee','stroke-width':1.2},slabs);mk('path',{d:'M'+(X0-26)+' '+(ft+FH-10)+'H'+X0,stroke:'#f0d58f','stroke-width':2},slabs)}
-      if(f>=FL)continue;
-      var ck=mk('g',{'class':'ck',transform:'translate('+(X0+18)+' '+(ft+FH-20)+')'},checks);ck.style.setProperty('--t',tm.toFixed(2)+'s');
-      mk('circle',{r:10,fill:'#16233a',stroke:'#d9b567','stroke-width':2},ck);
-      mk('path',{d:'M-4 0L-1.300 3.500L4.500 -3.500',fill:'none',stroke:'#e8c778','stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round'},ck);
+      mk('path',{d:d,fill:'url(#shn)',opacity:.8},g);
+      mk('path',{d:d,fill:'none',stroke:edge,'stroke-width':1.8,opacity:.85},g);
     }
-    mk('rect',{x:X0,y:TOP-2*FH,width:W,height:2*FH,fill:'none'},slabs);
-    /* yansıma */
-    mk('rect',{x:X0,y:TOP,width:W,height:FL*FH,fill:'url(#shn)',opacity:.7},root);
-    /* çatı: geniş kavisli saçak + teras */
-    var rf=mk('g',{'class':'part'},root);rf.style.setProperty('--t','1.4s');
-    mk('rect',{x:X0-22,y:TOP-7,width:BAYX-X0+28,height:8,fill:'url(#slab)'},rf);
-    mk('path',{d:'M'+(X0+20)+' '+(TOP-8)+'V'+(TOP-28)+'H'+(X0+230)+'V'+(TOP-8),fill:'none',stroke:'#f0d58f','stroke-width':3},rf);
-    mk('circle',{cx:X0+60,cy:TOP-18,r:10,fill:'#2f7d68'},rf);mk('circle',{cx:X0+150,cy:TOP-18,r:12,fill:'#2f7d68'},rf);mk('circle',{cx:X0+250,cy:TOP-14,r:9,fill:'#1c6b54'},rf);
-    mk('rect',{x:BAYX-8,y:TOP-2*FH-8,width:128,height:8,fill:'url(#slab)'},rf);
-    mk('path',{d:'M'+(BAYX+56)+' '+(TOP-2*FH-8)+'V'+(TOP-2*FH-46),stroke:'#f0d58f','stroke-width':2.4},rf);mk('circle',{cx:BAYX+56,cy:TOP-2*FH-48,r:4,fill:'#f0d58f','class':'led'},rf);
+    tower('tl','M56 598V340C56 312 80 292 112 278L168 254V598Z',56,168,254,100,'#8aa4cf','.8s');
+    tower('tr','M352 598V300L412 330C444 346 466 366 466 400V598Z',352,466,300,500,'#8aa4cf','.9s');
+    tower('tc','M163 598C192 450 222 280 238 128L286 104C298 280 328 450 357 598Z',163,357,104,900,'#f0d58f','1s');
+    var top=mk('g',{'class':'part'},root);top.style.setProperty('--t','1.5s');
+    /* gökyüzü köprüleri */
+    mk('rect',{x:166,y:366,width:46,height:12,rx:3,fill:'#f0d58f',opacity:.95},top);
+    mk('rect',{x:310,y:366,width:44,height:12,rx:3,fill:'#f0d58f',opacity:.95},top);
+    /* yörünge halkası */
+    mk('path',{d:'M96 300A164 34 0 0 0 424 300',fill:'none',stroke:'#f0d58f','stroke-width':1.6,'stroke-dasharray':'3 6',opacity:.8},top);
+    /* iğne ve led */
+    mk('path',{d:'M262 116V48',stroke:'#f0d58f','stroke-width':2.4},top);mk('circle',{cx:262,cy:46,r:4.5,fill:'#f0d58f','class':'led'},top);
+    /* yeşil teraslar */
+    mk('circle',{cx:84,cy:326,r:9,fill:'#2f7d68'},top);mk('circle',{cx:104,cy:316,r:7,fill:'#1c6b54'},top);
+    mk('circle',{cx:438,cy:352,r:9,fill:'#2f7d68'},top);mk('circle',{cx:420,cy:340,r:7,fill:'#1c6b54'},top);
     /* giriş */
     var en=mk('g',{'class':'part'},root);en.style.setProperty('--t','1.6s');
-    mk('rect',{x:X0+W/2-70,y:GY-42,width:140,height:42,fill:'#f0d58f',opacity:.92},en);
-    mk('path',{d:'M'+(X0+W/2-35)+' '+(GY-42)+'V'+GY+'M'+(X0+W/2)+' '+(GY-42)+'V'+GY+'M'+(X0+W/2+35)+' '+(GY-42)+'V'+GY,stroke:'#7a5d1b','stroke-width':1.6},en);
-    mk('rect',{x:X0+W/2-84,y:GY-48,width:168,height:7,fill:'#16233a',stroke:'#d9b567','stroke-width':1.6},en);
+    mk('path',{d:'M226 598V568Q260 534 294 568V598Z',fill:'#f0d58f',opacity:.95},en);
+    mk('path',{d:'M260 546V598',stroke:'#7a5d1b','stroke-width':1.6},en);
+    /* denetim onay rozetleri */
+    var checks=mk('g',{},root);
+    [548,456,364,272,180].forEach(function(y){
+      var ck=mk('g',{'class':'ck',transform:'translate(260 '+y+')'},checks);ck.style.setProperty('--t',tFor(y).toFixed(2)+'s');
+      mk('circle',{r:11,fill:'#16233a',stroke:'#d9b567','stroke-width':2},ck);
+      mk('path',{d:'M-4.500 0L-1.500 4L5 -4',fill:'none',stroke:'#e8c778','stroke-width':2.4,'stroke-linecap':'round','stroke-linejoin':'round'},ck);
+    });
     /* kayalar ve çatlaklar */
-    [[1,612,650,'#5d6385'],[2,650,692,'#4a5070'],[3,692,732,'#3a4062'],[4,732,780,'#2c3252']].forEach(function(L){
+    [[1,612,656,'#5d6385'],[2,656,706,'#4a5070'],[3,706,780,'#3a4062']].forEach(function(L){
       var gr=document.getElementById('r'+L[0]);
       for(var k=0;k<11;k++){
         var cx=-10+k*50+rnd(L[0]*31+k)*30,cy=L[1]+14+rnd(L[0]*17+k)*(L[2]-L[1]-26),rr=9+rnd(L[0]*5+k)*10,p='';
@@ -624,7 +630,6 @@ footer{background:#0b1620}
       var cr='M'+(60+L[0]*70)+' '+L[1];for(var z=1;z<=3;z++)cr+='L'+(60+L[0]*70+(z%2?9:-7))+' '+(L[1]+z*(L[2]-L[1])/3.4);
       mk('path',{d:cr,fill:'none',stroke:'#f0d58f','stroke-width':1.5,opacity:.65},gr);
     });
-    /* merkez üssünden yayılan sismik halkalar */
     var rg=document.getElementById('rings');
     for(var k=0;k<3;k++){var e=mk('circle',{cx:60,cy:720,r:8,fill:'none',stroke:'#f0d58f','stroke-width':2.2,'class':'ring','vector-effect':'non-scaling-stroke'},rg);e.style.animationDelay=(k*1.1)+'s'}
     mk('circle',{cx:60,cy:720,r:5,fill:'#f0d58f','class':'led'},rg);
