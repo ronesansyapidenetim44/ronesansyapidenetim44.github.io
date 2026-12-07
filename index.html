@@ -301,6 +301,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .fact .n{color:var(--navy)}
 .contact{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-d) 100%)}
 footer{background:#0b1620}
+/* arka plan görseli: bina büyük ve geniş, metin önünde */
+@media (min-width:981px){
+.hero .wrap{display:block;min-height:860px}
+.hero-copy{position:relative;z-index:3;max-width:430px;padding-top:70px}
+.insp{position:absolute;inset:0;display:block;z-index:1;pointer-events:none}
+.insp .bld{position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-44%);opacity:.92;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.insp .chk{position:absolute;right:0;top:50%;transform:translateY(-58%);width:250px;margin:0;z-index:3;background:rgba(15,26,44,.72)}
+}
 </style>
 </head>
 <body>
