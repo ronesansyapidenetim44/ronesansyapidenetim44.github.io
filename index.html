@@ -276,38 +276,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   html{scroll-behavior:auto}
 }
 
-/* canlı renk paleti: vişne çürüğü + zümrüt + altın */
+/* sade palet: lacivert + altın, tek vurgu */
 :root{--wine:#7b1e3a;--wine-d:#4d1226;--emerald:#1c6b54;--emerald-d:#0f3f33}
-.strip{background:linear-gradient(95deg,var(--wine-d),var(--navy) 52%,var(--emerald-d));border:0}
-.strip div.i{border-left-color:rgba(255,255,255,.16)}
-.strip b{color:#fff}.strip span{color:#d3dcec}
-#hizmetler{background:linear-gradient(180deg,#fbf3e9 0%,#f4e7ea 100%)}
-#hizmetler .eyebrow,#hakkimizda .eyebrow,.calc .eyebrow{color:var(--wine)}
-.card{border:1px solid rgba(123,30,58,.12);box-shadow:0 10px 28px rgba(77,18,38,.07)}
-.card::before{transform:scaleX(1);height:4px;background:linear-gradient(90deg,var(--wine),#b0405f)}
-.cards .card:nth-child(3n+2)::before{background:linear-gradient(90deg,var(--emerald),#3a9b7d)}
-.cards .card:nth-child(3n)::before{background:linear-gradient(90deg,var(--gold),var(--gold-l))}
-.ic{background:linear-gradient(145deg,var(--wine),#a63a58);box-shadow:0 8px 18px rgba(123,30,58,.28)}
-.cards .card:nth-child(3n+2) .ic{background:linear-gradient(145deg,var(--emerald),#3a9b7d);box-shadow:0 8px 18px rgba(28,107,84,.28)}
-.cards .card:nth-child(3n) .ic{background:linear-gradient(145deg,#a07d2f,var(--gold-l));box-shadow:0 8px 18px rgba(160,125,47,.3)}
-.ic svg{stroke:#fff}
-.card:hover{border-color:rgba(123,30,58,.35);box-shadow:0 24px 48px rgba(77,18,38,.16)}
-.proc{background:linear-gradient(135deg,var(--wine-d) 0%,var(--navy) 55%,var(--emerald-d) 100%)}
-.steps li::before{background:linear-gradient(145deg,var(--wine),var(--navy-d));border-color:var(--gold-l)}
-.calc{background:linear-gradient(180deg,#e6f3ed 0%,#f7f1e6 100%);border-color:rgba(28,107,84,.18)}
-.cform{background:#fff;border:1px solid rgba(28,107,84,.2);box-shadow:0 14px 34px rgba(15,63,51,.08)}
-.cform label{color:var(--emerald-d)}
-.cform select:focus,.cform input:focus{border-color:var(--emerald);box-shadow:0 0 0 4px rgba(28,107,84,.18)}
-.cres{background:linear-gradient(160deg,var(--emerald),var(--emerald-d));box-shadow:0 24px 50px rgba(15,63,51,.32)}
-.cres .note{color:#c4e2d8}
-#hakkimizda{background:linear-gradient(180deg,#fbf6ee,#f3e9ee)}
-.fact{border-left:5px solid var(--wine)}
-.facts .fact:nth-child(2){border-left-color:var(--emerald)}
-.facts .fact:nth-child(3){border-left-color:var(--gold)}
-.fact .n{color:var(--wine)}
-.facts .fact:nth-child(2) .n{color:var(--emerald)}
-.facts .fact:nth-child(3) .n{color:var(--gold-text)}
-.contact{background:linear-gradient(160deg,var(--emerald) 0%,var(--emerald-d) 45%,var(--navy-d) 100%)}
+.strip{background:var(--navy-d);border:0}
+.strip div.i{border-left-color:rgba(255,255,255,.14)}
+.strip b{color:#fff}.strip span{color:#c3cde0}
+#hizmetler{background:var(--ivory)}
+#hizmetler .eyebrow,#hakkimizda .eyebrow,.calc .eyebrow{color:var(--gold-text)}
+.card{border:1px solid rgba(22,35,58,.09);box-shadow:0 10px 28px rgba(22,35,58,.06)}
+.card::before{transform:scaleX(1);height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-l))}
+.ic{background:var(--navy);box-shadow:0 8px 18px rgba(22,35,58,.2)}
+.ic svg{stroke:var(--gold-l)}
+.card:hover{border-color:rgba(184,145,63,.5);box-shadow:0 24px 48px rgba(22,35,58,.12)}
+.proc{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-d) 100%)}
+.steps li::before{background:var(--navy-2);border-color:var(--gold-l)}
+.calc{background:#f1ede4;border-color:rgba(22,35,58,.08)}
+.cform{background:#fff;border:1px solid rgba(22,35,58,.1);box-shadow:0 14px 34px rgba(22,35,58,.07)}
+.cform label{color:var(--navy)}
+.cform select:focus,.cform input:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(184,145,63,.2)}
+.cres{background:linear-gradient(160deg,var(--navy),var(--navy-d));box-shadow:0 24px 50px rgba(15,26,44,.28)}
+.cres .note{color:#c3cde0}
+#hakkimizda{background:#fff}
+.fact{border-left:4px solid var(--gold)}
+.fact .n{color:var(--navy)}
+.contact{background:linear-gradient(160deg,var(--navy) 0%,var(--navy-d) 100%)}
 footer{background:#0b1620}
 </style>
 </head>
