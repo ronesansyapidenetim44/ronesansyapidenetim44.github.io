@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://www.xn--rnesansyapdenetim-zzb44i.com.tr/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -43,164 +43,174 @@
 </script>
 <style>
 :root{
-  --navy:#1e2a3e; --navy-d:#141d2c; --navy-2:#2b3a54; --navy-3:#32425d;
-  --gold:#b58a3c; --gold-l:#d3a954; --gold-text:#85601a;
-  --ink:#1b2231; --muted:#4f596c; --line:#d3d8e1; --soft:#eef1f5; --white:#fff;
-  --head:"Barlow Condensed","Arial Narrow",system-ui,sans-serif;
-  --body:"Barlow",system-ui,sans-serif;
-  --cut:22px;
+  --navy:#16233a; --navy-d:#0f1a2c; --navy-2:#223454;
+  --gold:#b8913f; --gold-l:#d9b567; --gold-text:#80601c;
+  --ivory:#f8f5ee; --paper:#fffdf9; --ink:#1b2332; --muted:#566074; --line:#e4dfd2;
+  --head:"Fraunces",Georgia,"Times New Roman",serif;
+  --body:"Manrope",system-ui,sans-serif;
+  --r:18px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;font-family:var(--body);font-size:18px;line-height:1.6;color:var(--ink);background:var(--white)}
-h1,h2,h3{font-family:var(--head);line-height:1.05;margin:0;color:var(--navy);letter-spacing:.005em}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;font-family:var(--body);font-size:17.5px;line-height:1.7;color:var(--ink);background:var(--ivory);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--head);color:var(--navy);margin:0;font-weight:600;letter-spacing:-.01em;line-height:1.12}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--gold-l);outline-offset:3px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-text);margin-bottom:18px}
+.eyebrow::before{content:"";width:38px;height:2px;background:var(--gold)}
 
-/* mimari çizim kâğıdı: ince ve kalın kareli zemin */
-.grid-light{
-  background-image:
-    linear-gradient(rgba(30,42,62,.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(30,42,62,.07) 1px,transparent 1px),
-    linear-gradient(rgba(30,42,62,.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(30,42,62,.07) 1px,transparent 1px);
-  background-size:24px 24px,24px 24px,120px 120px,120px 120px;
-}
-.grid-dark{
-  background-image:
-    linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px),
-    linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);
-  background-size:24px 24px,24px 24px,120px 120px,120px 120px;
-}
-/* uyarı şeridi */
-.hazard{height:14px;background:repeating-linear-gradient(-45deg,var(--gold) 0 16px,var(--navy-d) 16px 32px)}
+header{position:sticky;top:0;z-index:30;background:rgba(248,245,238,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s,box-shadow .3s}
+header.scrolled{border-bottom-color:var(--line);box-shadow:0 6px 24px rgba(22,35,58,.06)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:80px;gap:16px}
+.bar img{height:54px;width:auto;display:block}
+nav{display:flex;gap:34px;align-items:center;font-weight:600;font-size:15.5px}
+nav a{text-decoration:none;color:var(--navy);position:relative}
+nav a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:not(.btn):hover::after{transform:scaleX(1)}
 
-header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:4px solid var(--navy)}
-.bar{display:flex;align-items:center;justify-content:space-between;height:76px;gap:16px}
-.bar img{height:56px;width:auto;display:block}
-nav{display:flex;gap:30px;align-items:center;font-family:var(--head);font-weight:700;font-size:20px}
-nav a{text-decoration:none;color:var(--navy)}
-nav a:not(.btn):hover{color:var(--gold-text);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:8px}
-
-.btn{display:inline-block;padding:14px 30px;font-family:var(--head);font-weight:700;font-size:21px;line-height:1.1;text-decoration:none;background:var(--navy);color:#fff;
-  clip-path:polygon(0 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%)}
-.btn:hover{background:var(--navy-2)}
-.btn.alt{background:rgba(255,255,255,.12);color:#fff}
-.btn.alt:hover{background:rgba(255,255,255,.22)}
-nav .btn{padding:10px 24px;font-size:20px;color:#fff}
+.btn{display:inline-block;padding:15px 30px;border-radius:999px;font-weight:700;font-size:15.5px;line-height:1.1;text-decoration:none;background:var(--navy);color:#fff;transition:transform .25s,box-shadow .25s,background-color .25s;box-shadow:0 8px 22px rgba(22,35,58,.18)}
+.btn:hover{transform:translateY(-2px);background:var(--navy-2);box-shadow:0 12px 28px rgba(22,35,58,.24)}
+.btn.gold{background:var(--gold);color:#18130a}
+.btn.gold:hover{background:var(--gold-l)}
+.btn.ghost{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}
+.btn.ghost:hover{background:var(--navy);color:#fff}
+nav .btn{padding:11px 24px;color:#fff;font-size:15px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
 
 /* hero */
-.hero{background-color:var(--navy);color:#fff;position:relative;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;min-height:620px;position:relative}
-.hero-copy{padding:72px 0}
-.hero h1{color:#fff;font-size:clamp(46px,6.6vw,88px);font-weight:800;line-height:.98;max-width:11ch}
-.hero p{max-width:46ch;color:#d3d9e4;margin:26px 0 34px;font-size:20px}
-.hero .btn:not(.alt){background:var(--gold);color:#16120a}
-.hero .btn:not(.alt):hover{background:var(--gold-l)}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.site{width:100%;height:auto;display:block;align-self:end}
-.site .d{fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.5s cubic-bezier(.5,0,.2,1) forwards}
-.site .f{opacity:0;animation:fade .6s ease forwards}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 60% at 85% 20%,rgba(184,145,63,.16),transparent 70%),
+  radial-gradient(50% 50% at 0% 100%,rgba(34,52,84,.08),transparent 70%);pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;min-height:660px;position:relative;padding-top:24px;padding-bottom:48px}
+.hero h1{font-size:clamp(40px,5.6vw,74px);font-weight:600;max-width:12ch}
+.hero h1 em{font-style:italic;color:var(--gold-text);font-weight:500}
+.hero p.lead{max-width:48ch;color:var(--muted);margin:26px 0 34px;font-size:19px}
+.panel{position:relative;border-radius:28px;background:linear-gradient(155deg,var(--navy-2),var(--navy-d));padding:28px 28px 56px;box-shadow:0 30px 60px rgba(15,26,44,.28);overflow:hidden;isolation:isolate}
+.panel::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.55;background-image:
+  linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);
+  background-size:32px 32px;animation:drift 24s linear infinite}
+.panel::after{content:"";position:absolute;width:360px;height:360px;right:-120px;top:-140px;border-radius:50%;background:radial-gradient(circle,rgba(217,181,103,.35),transparent 65%);animation:glow 8s ease-in-out infinite alternate;z-index:-1}
+@keyframes drift{to{background-position:32px 32px}}
+@keyframes glow{from{transform:translate(0,0) scale(1)}to{transform:translate(-30px,30px) scale(1.15)}}
+.site{width:100%;height:auto;display:block}
+.site .d{fill:none;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.8s cubic-bezier(.5,0,.2,1) forwards}
+.site .f{opacity:0;animation:fade .8s ease forwards}
+.site .hook{animation:sway 5s ease-in-out 3s infinite alternate;transform-origin:200px 80px}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:1}}
+@keyframes sway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.tag{position:absolute;left:28px;bottom:22px;color:#b9c4d8;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
 
-section{padding:96px 0}
-section.soft{background-color:var(--soft)}
-.head{max-width:640px;margin-bottom:48px}
-.head h2{font-size:clamp(36px,4.6vw,56px);font-weight:700}
-.head h2::after{content:"";display:block;width:84px;height:8px;margin-top:16px;background:var(--gold);clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper)}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0;padding-top:0;padding-bottom:0}
+.strip div.i{padding:26px 24px;border-left:1px solid var(--line)}
+.strip div.i:first-child{border-left:0;padding-left:0}
+.strip b{display:block;font-family:var(--head);font-size:22px;color:var(--navy);font-weight:600}
+.strip span{color:var(--muted);font-size:15px}
+
+section{padding:104px 0}
+.head{max-width:660px;margin-bottom:56px}
+.head h2{font-size:clamp(32px,4.2vw,50px)}
 .head p{color:var(--muted);margin:18px 0 0}
 
 /* hizmetler */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.card{background:#fff;border-top:6px solid var(--navy);padding:30px 28px 32px;
-  clip-path:polygon(0 0,calc(100% - var(--cut)) 0,100% var(--cut),100% 100%,0 100%);transition:background-color .2s,color .2s}
-.card svg{width:44px;height:44px;stroke:var(--gold-text);fill:none;stroke-width:1.7;stroke-linecap:square;stroke-linejoin:miter;display:block;margin-bottom:20px}
-.card h3{font-size:28px;font-weight:700;margin-bottom:10px}
-.card p{margin:0;color:var(--muted);font-size:17px}
-.card:hover{background:var(--navy);border-top-color:var(--gold)}
-.card:hover h3{color:#fff}
-.card:hover p{color:#cfd6e3}
-.card:hover svg{stroke:var(--gold-l)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:34px 30px 36px;position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
+.card::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));transform:scaleX(0);transform-origin:left;transition:transform .45s}
+.card:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(22,35,58,.12);border-color:#d8cfb8}
+.card:hover::before{transform:scaleX(1)}
+.ic{width:56px;height:56px;border-radius:16px;background:linear-gradient(145deg,#f3ead2,#faf4e3);display:grid;place-items:center;margin-bottom:22px}
+.ic svg{width:28px;height:28px;stroke:var(--gold-text);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:23px;margin-bottom:10px}
+.card p{margin:0;color:var(--muted);font-size:16px;line-height:1.65}
 
-/* süreç: merdiven */
-.stairs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);align-items:end;counter-reset:s}
-.stairs li{counter-increment:s;background:var(--navy);color:#fff;padding:22px 20px 26px;border-top:6px solid var(--gold)}
-.stairs li:nth-child(2){background:var(--navy-2)}
-.stairs li:nth-child(3){background:var(--navy-3)}
-.stairs li:nth-child(1){min-height:210px}
-.stairs li:nth-child(2){min-height:260px}
-.stairs li:nth-child(3){min-height:310px}
-.stairs li:nth-child(4){min-height:360px;background:#3b4d6c}
-.stairs li:nth-child(5){min-height:410px;background:var(--gold);color:#16120a;border-top-color:var(--navy-d)}
-.stairs li::before{content:counter(s);display:block;font-family:var(--head);font-weight:800;font-size:56px;line-height:1;color:var(--gold-l);margin-bottom:12px}
-.stairs li:nth-child(5)::before{color:var(--navy-d)}
-.stairs h3{color:inherit;font-size:26px;margin-bottom:8px}
-.stairs p{margin:0;font-size:16.5px;color:#d3d9e4}
-.stairs li:nth-child(5) p{color:#2a2110}
+/* süreç */
+.proc{background:var(--navy);color:#d6dded;position:relative;overflow:hidden}
+.proc::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:40px 40px;animation:drift 40s linear infinite}
+.proc .wrap{position:relative}
+.proc h2{color:#fff}.proc .head p{color:#b9c4d8}
+.proc .eyebrow{color:var(--gold-l)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;background:rgba(255,255,255,.14)}
+.steps::after{content:"";position:absolute;left:0;top:27px;height:2px;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold-l));transform:scaleX(0);transform-origin:left;transition:transform 2s cubic-bezier(.4,0,.2,1) .2s}
+.steps.in::after{transform:scaleX(1)}
+.steps li{counter-increment:s;position:relative;padding-top:74px}
+.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:56px;height:56px;border-radius:50%;background:var(--navy-d);border:2px solid var(--gold);color:var(--gold-l);display:grid;place-items:center;font-family:var(--head);font-size:22px;font-weight:600;z-index:1}
+.steps h3{color:#fff;font-size:21px;margin-bottom:8px}
+.steps p{margin:0;font-size:15.5px;color:#b9c4d8;line-height:1.6}
 
 /* hakkımızda */
-.about{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:start}
+.about{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
 .about p{margin:0 0 16px;color:var(--muted)}
-.about .head{margin-bottom:28px}
+.about .head{margin-bottom:26px}
 .facts{display:grid;gap:16px}
-.fact{background:var(--soft);border-left:8px solid var(--gold);padding:20px 24px;clip-path:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
-.fact h3{font-size:26px;margin-bottom:4px}
-.fact p{margin:0;font-size:17px}
+.fact{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:24px 28px;display:grid;grid-template-columns:44px 1fr;gap:18px;align-items:start;transition:transform .3s,box-shadow .3s}
+.fact:hover{transform:translateX(6px);box-shadow:0 14px 30px rgba(22,35,58,.09)}
+.fact .n{font-family:var(--head);font-size:30px;color:var(--gold);line-height:1}
+.fact h3{font-size:21px;margin-bottom:4px}
+.fact p{margin:0;font-size:15.5px}
 
 /* iletişim */
-.contact{background-color:var(--navy);color:#d3d9e4;position:relative;overflow:hidden;padding-bottom:150px}
+.contact{background:linear-gradient(160deg,var(--navy-2),var(--navy-d));color:#d6dded;position:relative;overflow:hidden}
+.contact::after{content:"";position:absolute;width:520px;height:520px;right:-160px;bottom:-220px;border-radius:50%;background:radial-gradient(circle,rgba(217,181,103,.22),transparent 65%);animation:glow 9s ease-in-out infinite alternate}
 .contact .wrap{position:relative;z-index:1}
-.contact h2{color:#fff}
-.contact .head p{color:#c3cbd9}
+.contact h2{color:#fff}.contact .head p{color:#b9c4d8}
+.contact .eyebrow{color:var(--gold-l)}
 .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:56px}
 .cgrid dl{margin:0}
-.cgrid dt{font-family:var(--head);font-weight:700;color:var(--gold-l);font-size:24px;margin-top:24px}
+.cgrid dt{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold-l);margin-top:26px}
 .cgrid dt:first-child{margin-top:0}
-.cgrid dd{margin:4px 0 0;font-size:19px}
-.cgrid a{color:#fff;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px;text-decoration-thickness:2px}
-.cgrid a:hover{color:var(--gold-l)}
-.ph{background:#fff3cf;color:#4a3300;padding:0 6px}
-.contact .btn:not(.alt){background:var(--gold);color:#16120a}
-.contact .btn:not(.alt):hover{background:var(--gold-l)}
-.skyline{position:absolute;left:0;right:0;bottom:0;width:100%;height:130px;display:block;z-index:0}
+.cgrid dd{margin:6px 0 0;font-size:18.5px}
+.cgrid a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(217,181,103,.6);transition:color .2s,border-color .2s}
+.cgrid a:hover{color:var(--gold-l);border-color:var(--gold-l)}
+.contact .btn{box-shadow:none}
+.contact .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.contact .btn.ghost:hover{background:#fff;color:var(--navy)}
 
-footer{background:var(--navy-d);color:#a2adc1;font-size:15px;padding:22px 0}
+footer{background:var(--navy-d);color:#8e9bb3;font-size:14.5px;padding:24px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.cards .rv:nth-child(3n+2){transition-delay:.1s}
+.cards .rv:nth-child(3n){transition-delay:.2s}
+
 @media (max-width:980px){
-  .hero .wrap{grid-template-columns:1fr;min-height:0;gap:0}
-  .hero-copy{padding:56px 0 8px}
-  .site{max-width:520px;margin:0 auto}
+  .hero .wrap{grid-template-columns:1fr;min-height:0;gap:36px;padding-top:36px}
   .cards{grid-template-columns:1fr 1fr}
-  .stairs{grid-template-columns:1fr;gap:0}
-  .stairs li,.stairs li:nth-child(n){min-height:0;border-top:none;border-left:8px solid var(--gold);padding:20px 22px 22px}
-  .stairs li:nth-child(5){border-left-color:var(--navy-d)}
+  .steps{grid-template-columns:1fr;gap:6px}
+  .steps::before,.steps::after{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}
+  .steps::after{transform:scaleY(0);transform-origin:top;height:100%}
+  .steps.in::after{transform:scaleY(1)}
+  .steps li{padding:6px 0 26px 80px}
   .about,.cgrid{grid-template-columns:1fr;gap:40px}
   nav a:not(.btn){display:none}
-  section{padding:68px 0}
-  .contact{padding-bottom:130px}
+  section{padding:72px 0}
+  .strip .wrap{grid-template-columns:1fr}
+  .strip div.i{border-left:0;border-top:1px solid var(--line);padding:18px 0}
+  .strip div.i:first-child{border-top:0}
 }
 @media (max-width:620px){
   .cards{grid-template-columns:1fr}
-  .bar img{height:48px}
-  .bar{height:68px}
+  .bar img{height:46px}.bar{height:68px}
+  .btn{padding:14px 24px}
 }
 @media (prefers-reduced-motion:reduce){
-  .site .d{animation:none;stroke-dashoffset:0}
-  .site .f{animation:none;opacity:1}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .site .d{stroke-dashoffset:0}.site .f{opacity:1}
+  .rv{opacity:1;transform:none}
+  .steps::after{transform:none}
   html{scroll-behavior:auto}
 }
 </style>
 </head>
 <body>
 
-<header>
+<header id="hdr">
   <div class="wrap bar">
-    <a href="#top" aria-label="Rönesans Yapı Denetim ana sayfa"><img src="logo.jpg" alt="Rönesans Yapı Denetim logosu" width="56" height="56"></a>
+    <a href="#top" aria-label="Rönesans Yapı Denetim ana sayfa"><img src="logo.jpg" alt="Rönesans Yapı Denetim logosu" width="54" height="54"></a>
     <nav aria-label="Ana menü">
       <a href="#hizmetler">Hizmetler</a>
       <a href="#surec">Süreç</a>
@@ -211,148 +221,134 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </header>
 
 <main id="top">
-  <div class="hero grid-dark">
+  <div class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <h1>Malatya’da yapı denetimi: bağımsız, titiz, belgeli.</h1>
-        <p>Projenin ilk kontrolünden yapı kullanma iznine kadar şantiyenizi mevzuata ve proje esaslarına uygun şekilde denetliyoruz.</p>
+        <span class="eyebrow">Malatya · Yeşilyurt</span>
+        <h1>Sağlam yapılar, <em>titiz</em> denetimle yükselir.</h1>
+        <p class="lead">Projenin ilk kontrolünden yapı kullanma iznine kadar şantiyenizi mevzuata ve proje esaslarına uygun, bağımsız ve belgeli biçimde denetliyoruz.</p>
         <div class="cta">
-          <a class="btn" href="#iletisim">Teklif isteyin</a>
-          <a class="btn alt" href="#hizmetler">Hizmetlerimiz</a>
+          <a class="btn gold" href="#iletisim">Teklif isteyin</a>
+          <a class="btn ghost" href="#hizmetler">Hizmetlerimiz</a>
         </div>
       </div>
 
-      <!-- Vinçli şantiye çizimi -->
-      <svg class="site" viewBox="0 0 520 460" role="img" aria-label="Vinçle yükselen bir betonarme yapının teknik çizimi" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <pattern id="hatch" width="10" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="14" stroke="#8e9bb3" stroke-width="2"/>
-          </pattern>
-        </defs>
-
-        <!-- zemin -->
-        <rect class="f" x="14" y="420" width="492" height="16" fill="url(#hatch)" style="animation-delay:.2s"/>
-        <path class="d" pathLength="1" d="M14 420H506" stroke="#fff" stroke-width="3"/>
-
-        <!-- yapı: kolonlar -->
-        <path class="d" pathLength="1" d="M60 420V180M140 420V180M220 420V180M300 420V180" stroke="#fff" stroke-width="3" style="animation-delay:.2s"/>
-        <!-- yapı: döşemeler -->
-        <path class="d" pathLength="1" d="M52 420V396H308V420M52 340H308M52 280H308M52 220H308" stroke="#fff" stroke-width="2.5" style="animation-delay:.5s"/>
-        <!-- üst kat donatı çubukları -->
-        <path class="d" pathLength="1" d="M60 180V150M140 180V150M220 180V150M300 180V150" stroke="#d3a954" stroke-width="3" style="animation-delay:1s"/>
-        <!-- çapraz çelik bağlantı -->
-        <path class="d" pathLength="1" d="M60 396L140 340M140 396L220 340M220 396L300 340M60 340L140 280M140 340L220 280M220 340L300 280" stroke="#8e9bb3" stroke-width="1.5" style="animation-delay:.8s"/>
-
-        <!-- ölçü çizgisi -->
-        <path class="d" pathLength="1" d="M28 420V180M20 420H36M20 180H36M20 300H36" stroke="#d3a954" stroke-width="1.5" style="animation-delay:1.1s"/>
-        <path class="d" pathLength="1" d="M60 448H300M60 440V456M300 440V456" stroke="#d3a954" stroke-width="1.5" style="animation-delay:1.2s"/>
-
-        <!-- kule vinç: kule -->
-        <path class="d" pathLength="1" d="M400 420V70M424 420V70" stroke="#fff" stroke-width="3" style="animation-delay:.3s"/>
-        <path class="d" pathLength="1" d="M400 420L424 385L400 350L424 315L400 280L424 245L400 210L424 175L400 140L424 105L400 70" stroke="#8e9bb3" stroke-width="1.8" style="animation-delay:.7s"/>
-        <!-- taban -->
-        <path class="d" pathLength="1" d="M386 420H438M392 420V410H432V420" stroke="#fff" stroke-width="3" style="animation-delay:.4s"/>
-        <!-- kol, karşı kol, tepe -->
-        <path class="d" pathLength="1" d="M120 70H482M400 70L412 28L424 70M412 28L130 70M412 28L470 70" stroke="#d3a954" stroke-width="3" style="animation-delay:1.2s"/>
-        <path class="d" pathLength="1" d="M120 70V80M120 80H400" stroke="#d3a954" stroke-width="1.5" style="animation-delay:1.4s"/>
-        <rect class="f" x="450" y="72" width="30" height="26" fill="#d3a954" style="animation-delay:1.9s"/>
-        <rect class="f" x="426" y="74" width="18" height="16" fill="#fff" style="animation-delay:1.9s"/>
-
-        <!-- araba, halat ve kaldırılan kiriş -->
-        <g class="f" style="animation-delay:2s">
-          <rect x="188" y="70" width="24" height="10" fill="#fff"/>
-          <path d="M200 80V104M200 104L166 126M200 104L234 126" stroke="#fff" stroke-width="2" fill="none"/>
-          <path d="M160 126H240V136H160z" fill="#d3a954"/>
-          <path d="M160 126H240" stroke="#fff" stroke-width="2"/>
-        </g>
-      </svg>
+      <div class="panel">
+        <svg class="site" viewBox="0 0 520 440" role="img" aria-label="Vinçle yükselen bir betonarme yapının teknik çizimi" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <pattern id="hatch" width="10" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <line x1="0" y1="0" x2="0" y2="14" stroke="#6f7f9d" stroke-width="2"/>
+            </pattern>
+          </defs>
+          <rect class="f" x="14" y="400" width="492" height="16" fill="url(#hatch)" style="animation-delay:.2s"/>
+          <path class="d" pathLength="1" d="M14 400H506" stroke="#fff" stroke-width="2.5"/>
+          <path class="d" pathLength="1" d="M60 400V160M140 400V160M220 400V160M300 400V160" stroke="#fff" stroke-width="2.5" style="animation-delay:.2s"/>
+          <path class="d" pathLength="1" d="M52 400V376H308V400M52 320H308M52 260H308M52 200H308" stroke="#e8edf6" stroke-width="2" style="animation-delay:.5s"/>
+          <path class="d" pathLength="1" d="M60 160V130M140 160V130M220 160V130M300 160V130" stroke="#d9b567" stroke-width="2.5" style="animation-delay:1s"/>
+          <path class="d" pathLength="1" d="M60 376L140 320M140 376L220 320M220 376L300 320M60 320L140 260M140 320L220 260M220 320L300 260" stroke="#6f7f9d" stroke-width="1.4" style="animation-delay:.8s"/>
+          <path class="d" pathLength="1" d="M28 400V160M20 400H36M20 160H36M20 280H36" stroke="#d9b567" stroke-width="1.4" style="animation-delay:1.1s"/>
+          <path class="d" pathLength="1" d="M60 428H300M60 420V436M300 420V436" stroke="#d9b567" stroke-width="1.4" style="animation-delay:1.2s"/>
+          <path class="d" pathLength="1" d="M400 400V50M424 400V50" stroke="#fff" stroke-width="2.5" style="animation-delay:.3s"/>
+          <path class="d" pathLength="1" d="M400 400L424 365L400 330L424 295L400 260L424 225L400 190L424 155L400 120L424 85L400 50" stroke="#6f7f9d" stroke-width="1.6" style="animation-delay:.7s"/>
+          <path class="d" pathLength="1" d="M386 400H438M392 400V390H432V400" stroke="#fff" stroke-width="2.5" style="animation-delay:.4s"/>
+          <path class="d" pathLength="1" d="M120 50H482M400 50L412 8L424 50M412 8L130 50M412 8L470 50" stroke="#d9b567" stroke-width="2.5" style="animation-delay:1.2s"/>
+          <path class="d" pathLength="1" d="M120 50V60M120 60H400" stroke="#d9b567" stroke-width="1.4" style="animation-delay:1.4s"/>
+          <rect class="f" x="450" y="52" width="30" height="26" rx="2" fill="#d9b567" style="animation-delay:1.9s"/>
+          <rect class="f" x="426" y="54" width="18" height="16" rx="2" fill="#fff" style="animation-delay:1.9s"/>
+          <g class="f" style="animation-delay:2s">
+            <rect x="188" y="50" width="24" height="10" rx="2" fill="#fff"/>
+            <g class="hook">
+              <path d="M200 60V84M200 84L166 106M200 84L234 106" stroke="#fff" stroke-width="2" fill="none"/>
+              <path d="M160 106H240V116H160z" fill="#d9b567"/>
+            </g>
+          </g>
+        </svg>
+        <span class="tag">Şantiye · Denetim · Rapor</span>
+      </div>
     </div>
   </div>
-  <div class="hazard" aria-hidden="true"></div>
 
-  <section id="hizmetler" class="grid-light" style="background-color:var(--soft)">
+  <div class="strip">
     <div class="wrap">
-      <div class="head">
-        <h2>Hizmetlerimiz</h2>
-        <p>4708 sayılı Yapı Denetimi Hakkında Kanun kapsamında, yapının her aşamasında yanınızdayız.</p>
+      <div class="i"><b>4708 sayılı Kanun</b><span>Yapı Denetimi Hakkında Kanun kapsamında</span></div>
+      <div class="i"><b>Malatya ve çevresi</b><span>Yerel zemin ve uygulama bilgisiyle</span></div>
+      <div class="i"><b>Pazartesi–Cumartesi</b><span>08:30–17:30 arası ulaşabilirsiniz</span></div>
+    </div>
+  </div>
+
+  <section id="hizmetler">
+    <div class="wrap">
+      <div class="head rv">
+        <span class="eyebrow">Hizmetlerimiz</span>
+        <h2>Yapının her aşamasında yanınızdayız.</h2>
+        <p>4708 sayılı Yapı Denetimi Hakkında Kanun kapsamında, projeden iskâna kadar tüm süreci izler ve belgelendiririz.</p>
       </div>
       <div class="cards">
-        <article class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M8 12h8M8 16h5"/></svg>
+        <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5z"/><path d="M15 3v4h4"/><path d="M8 12h8M8 16h5"/></svg></div>
           <h3>Proje kontrolü</h3>
-          <p>Mimari, statik ve tesisat projelerinin yönetmeliklere ve deprem esaslarına uygunluğunu inşaata başlamadan önce kontrol ederiz.</p>
-        </article>
-        <article class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 13l9 4 9-4"/><path d="M3 18l9 4 9-4"/></svg>
+          <p>Mimari, statik ve tesisat projelerinin yönetmeliklere ve deprem esaslarına uygunluğunu inşaata başlamadan önce kontrol ederiz.</p></article>
+        <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-4 9 4-9 4z"/><path d="M3 13l9 4 9-4"/><path d="M3 18l9 4 9-4"/></svg></div>
           <h3>Zemin ve temel denetimi</h3>
-          <p>Zemin etüdü sonuçlarının projeye doğru yansıtıldığını ve temelin projeye uygun yapıldığını yerinde denetleriz.</p>
-        </article>
-        <article class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v3H3z"/><path d="M5 18c0-4.4 3-8 7-8s7 3.600 7 8"/><path d="M12 6v4M9.500 18v-5M14.500 18v-5"/></svg>
+          <p>Zemin etüdü sonuçlarının projeye doğru yansıtıldığını ve temelin projeye uygun yapıldığını yerinde denetleriz.</p></article>
+        <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 18h18v3H3z"/><path d="M5 18c0-4.4 3-8 7-8s7 3.600 7 8"/><path d="M12 6v4M9.500 18v-5M14.500 18v-5"/></svg></div>
           <h3>Şantiye denetimi</h3>
-          <p>Kalıp, donatı ve beton işlerini düzenli ziyaretlerle izler, uygunsuzlukları tutanakla kayıt altına alırız.</p>
-        </article>
-        <article class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12v15H6z"/><path d="M6 5l3-2h6l3 2"/><path d="M6 10h12M6 15h12"/></svg>
+          <p>Kalıp, donatı ve beton işlerini düzenli ziyaretlerle izler, uygunsuzlukları tutanakla kayıt altına alırız.</p></article>
+        <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h12v15H6z"/><path d="M6 5l3-2h6l3 2"/><path d="M6 10h12M6 15h12"/></svg></div>
           <h3>Beton ve çelik test takibi</h3>
-          <p>Numune alma, laboratuvar testleri ve sonuçların değerlendirilmesini takip eder, raporlarız.</p>
-        </article>
-        <article class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3H8z"/><path d="M6 5H4v17h16V5h-2"/><path d="M8 12h8M8 16h8M8 20h4"/></svg>
+          <p>Numune alma, laboratuvar testleri ve sonuçların değerlendirilmesini takip eder, raporlarız.</p></article>
+        <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v3H8z"/><path d="M6 5H4v17h16V5h-2"/><path d="M8 12h8M8 16h8M8 20h4"/></svg></div>
           <h3>Raporlama ve hakediş</h3>
-          <p>Denetim sürecinin tüm belgelerini düzenli tutar, yapı sahibine açık ve anlaşılır raporlar sunarız.</p>
-        </article>
-        <article class="card">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14z"/><path d="M9 21v-6h6v6"/><path d="M8 10l2 2 4-4"/></svg>
+          <p>Denetim sürecinin tüm belgelerini düzenli tutar, yapı sahibine açık ve anlaşılır raporlar sunarız.</p></article>
+        <article class="card rv"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V7l8-4 8 4v14z"/><path d="M9 21v-6h6v6"/><path d="M8 10l2 2 4-4"/></svg></div>
           <h3>Yapı kullanma izni süreci</h3>
-          <p>Yapı tamamlandığında gerekli kontrolleri ve belgeleri hazırlayarak iskân sürecini hızlandırırız.</p>
-        </article>
+          <p>Yapı tamamlandığında gerekli kontrolleri ve belgeleri hazırlayarak iskân sürecini hızlandırırız.</p></article>
       </div>
     </div>
   </section>
 
-  <section id="surec">
+  <section id="surec" class="proc">
     <div class="wrap">
-      <div class="head">
+      <div class="head rv">
+        <span class="eyebrow">Süreç</span>
         <h2>Nasıl çalışıyoruz?</h2>
         <p>Beş adımda, başvurudan teslime kadar şeffaf bir süreç. Her adım bir öncekinin üstüne kurulur.</p>
       </div>
-      <ol class="stairs">
-        <li><h3>Görüşme</h3><p>Projenizi ve ihtiyaçlarınızı dinler, kapsamı netleştiririz.</p></li>
-        <li><h3>Proje kontrolü</h3><p>Projeleri inceler, eksikleri inşaata başlamadan bildiririz.</p></li>
-        <li><h3>Şantiye denetimi</h3><p>Yapım boyunca düzenli ziyaret ve tutanaklarla izleriz.</p></li>
-        <li><h3>Test ve raporlama</h3><p>Numune sonuçlarını takip eder, raporları paylaşırız.</p></li>
-        <li><h3>Teslim</h3><p>Belgeleri tamamlar, yapı kullanma izni sürecini yürütürüz.</p></li>
+      <ol class="steps" id="steps">
+        <li class="rv"><h3>Görüşme</h3><p>Projenizi ve ihtiyaçlarınızı dinler, kapsamı netleştiririz.</p></li>
+        <li class="rv"><h3>Proje kontrolü</h3><p>Projeleri inceler, eksikleri inşaata başlamadan bildiririz.</p></li>
+        <li class="rv"><h3>Şantiye denetimi</h3><p>Yapım boyunca düzenli ziyaret ve tutanaklarla izleriz.</p></li>
+        <li class="rv"><h3>Test ve raporlama</h3><p>Numune sonuçlarını takip eder, raporları paylaşırız.</p></li>
+        <li class="rv"><h3>Teslim</h3><p>Belgeleri tamamlar, yapı kullanma izni sürecini yürütürüz.</p></li>
       </ol>
     </div>
   </section>
 
-  <section id="hakkimizda" class="grid-light" style="background-color:var(--soft)">
+  <section id="hakkimizda">
     <div class="wrap about">
-      <div>
+      <div class="rv">
         <div class="head">
+          <span class="eyebrow">Hakkımızda</span>
           <h2>Güvenli yapı, doğru denetimle başlar.</h2>
         </div>
         <p>Rönesans Yapı Denetim, Malatya’da yapı sahiplerine ve müteahhitlere bağımsız, belgeli ve izlenebilir bir denetim hizmeti sunmak için kuruldu.</p>
         <p>Çalışma biçimimiz basit: yaptığımız her kontrolü kayıt altına alır, gördüğümüz her eksikliği zamanında ve açıkça bildiririz.</p>
       </div>
       <div class="facts">
-        <div class="fact"><h3>Bağımsızlık</h3><p>Denetimde tek ölçümüz proje ve mevzuattır.</p></div>
-        <div class="fact"><h3>Kayıt ve izlenebilirlik</h3><p>Tutanak, rapor ve test sonuçları düzenli arşivlenir.</p></div>
-        <div class="fact"><h3>Yerel bilgi</h3><p>Malatya’nın zemin koşullarını ve bölge uygulamalarını biliriz.</p></div>
+        <div class="fact rv"><span class="n">01</span><div><h3>Bağımsızlık</h3><p>Denetimde tek ölçümüz proje ve mevzuattır.</p></div></div>
+        <div class="fact rv"><span class="n">02</span><div><h3>Kayıt ve izlenebilirlik</h3><p>Tutanak, rapor ve test sonuçları düzenli arşivlenir.</p></div></div>
+        <div class="fact rv"><span class="n">03</span><div><h3>Yerel bilgi</h3><p>Malatya’nın zemin koşullarını ve bölge uygulamalarını biliriz.</p></div></div>
       </div>
     </div>
   </section>
 
-  <div class="hazard" aria-hidden="true"></div>
-
-  <section id="iletisim" class="contact grid-dark">
+  <section id="iletisim" class="contact">
     <div class="wrap">
-      <div class="head">
-        <h2>İletişim</h2>
-        <p>Projeniz için teklif almak veya bilgi istemek için bize ulaşın.</p>
+      <div class="head rv">
+        <span class="eyebrow">İletişim</span>
+        <h2>Projenizi konuşalım.</h2>
+        <p>Teklif almak veya bilgi istemek için bize ulaşın.</p>
       </div>
-      <div class="cgrid">
+      <div class="cgrid rv">
         <dl>
           <dt>Adres</dt>
           <dd>Karakavak Mahallesi Bahçelievler Caddesi No:11B<br>Yeşilyurt/Malatya</dd>
@@ -369,43 +365,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </dl>
         <div>
           <p>Ofisimize uğrayabilir ya da telefonla arayarak randevu alabilirsiniz.</p>
-          <div class="cta" style="margin-top:20px">
-            <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Karakavak+Mahallesi+Bahçelievler+Caddesi+No+11B+Yeşilyurt+Malatya" target="_blank" rel="noopener">Yol tarifi al</a>
-            <a class="btn alt" href="tel:+905446443634">Hemen arayın</a>
+          <div class="cta" style="margin-top:22px">
+            <a class="btn gold" href="https://www.google.com/maps/search/?api=1&amp;query=Karakavak+Mahallesi+Bahçelievler+Caddesi+No+11B+Yeşilyurt+Malatya" target="_blank" rel="noopener">Yol tarifi al</a>
+            <a class="btn ghost" href="tel:+905446443634">Hemen arayın</a>
           </div>
         </div>
       </div>
     </div>
-    <!-- şehir silueti ve vinç -->
-    <svg class="skyline" viewBox="0 0 1200 130" preserveAspectRatio="xMidYMax slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-      <g fill="#2a3a55">
-        <rect x="0" y="84" width="70" height="46"/>
-        <rect x="70" y="52" width="56" height="78"/>
-        <rect x="126" y="70" width="44" height="60"/>
-        <rect x="170" y="30" width="62" height="100"/>
-        <rect x="232" y="64" width="50" height="66"/>
-        <rect x="282" y="90" width="64" height="40"/>
-        <rect x="346" y="44" width="52" height="86"/>
-        <rect x="398" y="74" width="70" height="56"/>
-        <rect x="468" y="20" width="58" height="110"/>
-        <rect x="526" y="60" width="46" height="70"/>
-        <rect x="572" y="86" width="80" height="44"/>
-        <rect x="652" y="40" width="54" height="90"/>
-        <rect x="706" y="68" width="62" height="62"/>
-        <rect x="768" y="36" width="50" height="94"/>
-        <rect x="818" y="80" width="60" height="50"/>
-        <rect x="878" y="56" width="52" height="74"/>
-        <rect x="930" y="26" width="64" height="104"/>
-        <rect x="994" y="72" width="56" height="58"/>
-        <rect x="1050" y="48" width="48" height="82"/>
-        <rect x="1098" y="88" width="102" height="42"/>
-      </g>
-      <g stroke="#b58a3c" stroke-width="3" fill="none">
-        <path d="M1040 130V8M1060 130V8M1040 130L1060 108L1040 86L1060 64L1040 42L1060 20"/>
-        <path d="M960 8H1130M1040 8L1050 -6L1060 8M1050 -6L975 8M1050 -6L1110 8" />
-      </g>
-      <rect x="1112" y="9" width="18" height="14" fill="#b58a3c"/>
-    </svg>
   </section>
 </main>
 
@@ -416,5 +382,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div>
 </footer>
 
+<script>
+(function(){
+  var h=document.getElementById('hdr');
+  function s(){h.classList.toggle('scrolled',window.scrollY>8)}
+  s();window.addEventListener('scroll',s,{passive:true});
+  var els=document.querySelectorAll('.rv');
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});document.getElementById('steps').classList.add('in');return}
+  var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+  var st=document.getElementById('steps');
+  new IntersectionObserver(function(en,o){en.forEach(function(x){if(x.isIntersecting){st.classList.add('in');o.disconnect()}})},{threshold:.3}).observe(st);
+})();
+</script>
 </body>
 </html>
