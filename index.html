@@ -227,10 +227,12 @@ section{padding:104px 0}
 .ok svg{width:24px;height:24px;flex:none}
 .pn{fill:#243b61}.pn.l{fill:#f2d890;opacity:0;animation:lighton .8s ease var(--t) forwards}
 @keyframes lighton{to{opacity:.92}}
+.qcap{font:600 12.5px Manrope,sans-serif;letter-spacing:.04em;fill:#e8c778}
+.wv{fill:none;stroke:#d9b567;stroke-width:1.8;animation:wvm 3.4s linear infinite}@keyframes wvm{to{transform:translateX(-40px)}}
 .led{animation:blink2 3s ease-in-out infinite}@keyframes blink2{50%{opacity:.55}}
 .ln{stroke:#7f99c4;stroke-width:1.2;opacity:.55}.bal{stroke:#f0d58f;stroke-width:2.2;opacity:.85}
 @media (max-width:620px){.insp{grid-template-columns:1fr}.bld{max-width:330px;margin:0 auto}.chk{margin-bottom:24px}}
-@media (prefers-reduced-motion:reduce){.pn.l{opacity:.92}.part,.ck,.ok{opacity:1}.fl{opacity:.07}.scanner{display:none}.ci i{background:var(--gold-l);border-color:var(--gold-l)}.ci i::after{transform:rotate(45deg) scale(1)}.ci span{opacity:1}}
+@media (prefers-reduced-motion:reduce){.wv{animation:none}.pn.l{opacity:.92}.part,.ck,.ok{opacity:1}.fl{opacity:.07}.scanner{display:none}.ci i{background:var(--gold-l);border-color:var(--gold-l)}.ci i::after{transform:rotate(45deg) scale(1)}.ci span{opacity:1}}
 
 footer{background:var(--navy-d);color:#8e9bb3;font-size:14.5px;padding:24px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -299,57 +301,44 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
 
       <div class="insp">
-        <svg class="bld" viewBox="0 0 360 700" role="img" aria-label="Kat kat kontrol edilen modern, ödüllü mimariye sahip bir rezidans kulesi" xmlns="http://www.w3.org/2000/svg">
+        <svg class="bld" viewBox="0 0 360 730" role="img" aria-label="Kıvrımlı, modern ve sağlam duran bir rezidans kulesi; altında zemin titreşimi çizgileri" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a6ea6"/><stop offset=".5" stop-color="#26406a"/><stop offset="1" stop-color="#162844"/></linearGradient>
-            <linearGradient id="pod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c4269"/><stop offset="1" stop-color="#16233a"/></linearGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#14233f"/><stop offset=".35" stop-color="#4a6ea6"/><stop offset=".6" stop-color="#2a4673"/><stop offset="1" stop-color="#101d36"/></linearGradient>
+            <linearGradient id="pod" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4670"/><stop offset="1" stop-color="#16233a"/></linearGradient>
             <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b567" stop-opacity="0"/><stop offset="1" stop-color="#f0d58f" stop-opacity=".6"/></linearGradient>
-            <linearGradient id="refl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-            <linearGradient id="sail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d58f"/><stop offset="1" stop-color="#9c7a2e"/></linearGradient>
-            <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b567" stop-opacity=".32"/><stop offset="1" stop-color="#d9b567" stop-opacity="0"/></linearGradient>
+            <linearGradient id="refl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".3" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <linearGradient id="sail" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e2a8"/><stop offset="1" stop-color="#a07d2f"/></linearGradient>
             <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d9b567" stop-opacity=".30"/><stop offset="1" stop-color="#d9b567" stop-opacity="0"/></radialGradient>
-            <clipPath id="tclip"><rect x="92" y="80" width="176" height="480"/></clipPath>
           </defs>
-          <ellipse cx="180" cy="330" rx="200" ry="300" fill="url(#halo)"/>
-          <!-- zemin yansıması -->
-          <g class="part" style="--t:.3s"><rect x="70" y="622" width="220" height="60" fill="url(#pool)"/>
-            <path d="M0 620H360" stroke="#d9b567" stroke-width="2" opacity=".8"/></g>
+          <ellipse cx="180" cy="330" rx="210" ry="310" fill="url(#halo)"/>
+          <!-- zemin titreşimi: bina sabit, zemin dalgalanır -->
+          <g id="waves" class="part" style="--t:.4s"></g>
+          <path d="M0 626H360" stroke="#d9b567" stroke-width="2.4" opacity=".9" class="part" style="--t:.4s"/>
           <!-- peyzaj -->
           <g class="part" style="--t:.6s">
-            <path d="M24 620V588M336 620V588" stroke="#3d5681" stroke-width="2.4"/>
-            <circle cx="24" cy="578" r="15" fill="#1f3a42"/><circle cx="336" cy="578" r="15" fill="#1f3a42"/>
-            <circle cx="24" cy="578" r="3" fill="#f0d58f" class="led"/><circle cx="336" cy="578" r="3" fill="#f0d58f" class="led"/>
-            <path d="M58 620V598M302 620V598" stroke="#5a739c" stroke-width="2"/><circle cx="58" cy="596" r="3.500" fill="#f0d58f" class="led"/><circle cx="302" cy="596" r="3.500" fill="#f0d58f" class="led"/>
+            <path d="M10 626V594M350 626V594" stroke="#3d5681" stroke-width="2.4"/>
+            <circle cx="10" cy="584" r="12" fill="#1f3a42"/><circle cx="350" cy="584" r="12" fill="#1f3a42"/>
+            
           </g>
-          <!-- podyum -->
+          <!-- kavisli podyum -->
           <g class="part" style="--t:.8s">
-            <rect x="46" y="560" width="268" height="60" fill="url(#pod)" stroke="#6f8bb8" stroke-width="1.4"/>
-            <path d="M46 560H314" stroke="#d9b567" stroke-width="2.4"/>
-            <path d="M62 576H122M238 576H298M62 596H122M238 596H298" stroke="#f0d58f" stroke-width="5" opacity=".55" stroke-linecap="round"/>
+            <path d="M14 626Q14 566 180 558Q346 566 346 626Z" fill="url(#pod)" stroke="#8aa4cf" stroke-width="1.6"/>
+            <path d="M34 600Q180 576 326 600" fill="none" stroke="#f0d58f" stroke-width="2.4" opacity=".8"/>
+            <path d="M56 614Q180 596 304 614" fill="none" stroke="#f0d58f" stroke-width="1.6" opacity=".45"/>
           </g>
-          <!-- ana kule cepheleri -->
-          <g class="part" style="--t:1s">
-            <rect x="92" y="80" width="176" height="480" fill="url(#glass)" stroke="#8aa4cf" stroke-width="1.6"/>
-            <path d="M92 80V560M268 80V560" stroke="#f0d58f" stroke-width="3" opacity=".8"/>
-          </g>
-          <g id="panes" clip-path="url(#tclip)"></g>
+          <g id="body"></g>
+          <g id="panes"></g>
           <g id="lines"></g>
-          <rect x="92" y="80" width="176" height="480" fill="url(#refl)" class="part" style="--t:1.4s" clip-path="url(#tclip)"/>
-          <!-- taç -->
-          <g class="part" style="--t:1.3s">
-            <rect x="84" y="68" width="192" height="12" fill="#2d4268" stroke="#8fa6cc" stroke-width="1.4"/>
-            <rect x="112" y="46" width="136" height="22" fill="#1f3558" stroke="#f0d58f" stroke-width="1.4"/>
-            <path d="M112 57H248" stroke="#f0d58f" stroke-width="3" class="led"/>
-            <path d="M180 46V10" stroke="#f0d58f" stroke-width="2.4"/><circle cx="180" cy="8" r="4" fill="#f0d58f" class="led"/>
-          </g>
-          <!-- giriş / lobi -->
+          <rect id="shine" x="50" y="70" width="260" height="490" fill="url(#refl)" class="part" style="--t:1.4s"/>
+          <!-- kavisli taç ve yelken -->
+          <g id="crown" class="part" style="--t:1.3s"></g>
+          <!-- giriş -->
           <g class="part" style="--t:1.6s">
-            <rect x="136" y="566" width="88" height="54" fill="#f0d58f" opacity=".88"/>
-            <path d="M158 566V620M180 566V620M202 566V620" stroke="#7a5d1b" stroke-width="1.6"/>
-            <path d="M120 556H240V566H120Z" fill="#16233a" stroke="#d9b567" stroke-width="1.8"/>
+            <path d="M138 626V590Q180 560 222 590V626Z" fill="#f0d58f" opacity=".9"/>
+            <path d="M159 578V626M180 568V626M201 578V626" stroke="#7a5d1b" stroke-width="1.6"/>
           </g>
           <g id="checks"></g>
-          <!-- tarama -->
+          <text x="180" y="722" text-anchor="middle" class="qcap part" style="--t:2.2s">Zemin sarsılsa da yapı yerinde durur</text>
           <g class="scanner"><rect x="0" y="-36" width="360" height="36" fill="url(#scan)"/><path d="M0 0H360" stroke="#f0d58f" stroke-width="2.6"/></g>
         </svg>
         <div class="chk" role="list">
@@ -562,25 +551,47 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 
   (function(){
-    var NS='http://www.w3.org/2000/svg',FL=8,FH=60,BASE=560;
+    var NS='http://www.w3.org/2000/svg',FL=8,FH=60,BASE=560,CX=180;
     function mk(n,at,p){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);p.appendChild(e);return e}
-    var panes=document.getElementById('panes'),lines=document.getElementById('lines'),checks=document.getElementById('checks');
-    if(!panes)return;
+    var svg=document.querySelector('svg.bld');if(!svg)return;
+    var $=function(id){return document.getElementById(id)},panes=$('panes'),lines=$('lines'),checks=$('checks'),body=$('body'),crown=$('crown'),waves=$('waves'),shine=$('shine');
     function tFor(yc){return 1.8+(640-yc)/(640-66)*5.8}
-    function tier(f){return {x0:92,x1:268,c:6}}
+    function hw(y){var u=Math.max(0,Math.min(1,(BASE-y)/480));return 92+18*Math.sin(Math.PI*(0.1+0.8*u))-12*u}
+    /* gövde silüeti */
+    var L=[],R=[];for(var y=BASE;y>=80;y-=8){L.push((CX-hw(y)).toFixed(1)+' '+y);R.unshift((CX+hw(y)).toFixed(1)+' '+y)}
+    var d='M'+L.join('L')+'L'+R.join('L')+'Z';
+    var cp=mk('clipPath',{id:'bclip'},svg.querySelector('defs'));mk('path',{d:d},cp);
+    mk('path',{d:d,fill:'url(#glass)',stroke:'#9bb3da','stroke-width':1.6},body);
+    shine.setAttribute('clip-path','url(#bclip)');panes.setAttribute('clip-path','url(#bclip)');
+    mk('path',{d:'M'+L.join('L'),fill:'none',stroke:'#f0d58f','stroke-width':3,opacity:.85},body);
+    mk('path',{d:'M'+R.slice().reverse().join('L'),fill:'none',stroke:'#f0d58f','stroke-width':3,opacity:.85},body);
+    /* katlar */
+    var COLS=8,span=Math.PI*0.84;
     for(var f=0;f<FL;f++){
-      var T=tier(f),W=T.x1-T.x0,cw=W/T.c,top=BASE-(f+1)*FH,yc=top+FH/2,t=tFor(yc);
-      for(var c=0;c<T.c;c++){
-        var lit=Math.random()<.6;
-        var r=mk('rect',{x:T.x0+c*cw+4,y:top+10,width:cw-9,height:FH-22,rx:1.5,'class':'pn'+(lit?' l':'')},panes);
+      var top=BASE-(f+1)*FH,yc=top+FH/2,t=tFor(yc),h=hw(yc),sag=function(x){return 7*(1-Math.pow((x-CX)/h,2))};
+      for(var c=0;c<COLS;c++){
+        var th0=-span/2+span*c/COLS,th1=-span/2+span*(c+1)/COLS,x0=CX+h*Math.sin(th0),x1=CX+h*Math.sin(th1),pw=(x1-x0);
+        var lit=Math.random()<.6,mid=(x0+x1)/2;
+        var r=mk('rect',{x:(x0+pw*.1).toFixed(1),y:(top+10+sag(mid)).toFixed(1),width:(pw*.8).toFixed(1),height:FH-23,rx:1.5,'class':'pn'+(lit?' l':'')},panes);
         if(lit)r.style.setProperty('--t',(t+Math.random()*.5).toFixed(2)+'s');
-        if(c>0)mk('path',{d:'M'+(T.x0+c*cw)+' '+top+'V'+(top+FH),'class':'ln',opacity:.45},lines);
+        if(c>0)mk('path',{d:'M'+x0.toFixed(1)+' '+(top+sag(x0)).toFixed(1)+'V'+(top+FH+sag(x0)).toFixed(1),'class':'ln',opacity:.4},lines);
       }
-      mk('path',{d:'M'+(T.x0-7)+' '+(top+FH-5)+'H'+(T.x1+7),'class':'bal'},lines);
-      var g=mk('g',{'class':'ck',transform:'translate('+(T.x1-17)+' '+(top+FH-24)+')'},checks);g.style.setProperty('--t',t.toFixed(2)+'s');
-      mk('circle',{r:11,fill:'#16233a',stroke:'#d9b567','stroke-width':2},g);
+      var hh=hw(top+FH);
+      mk('path',{d:'M'+(CX-hh-7)+' '+(top+FH-4)+'Q'+CX+' '+(top+FH+10)+' '+(CX+hh+7)+' '+(top+FH-4),'class':'bal',fill:'none'},lines);
+      var gx=CX+h*Math.sin(span/2)-4,g=mk('g',{'class':'ck',transform:'translate('+gx.toFixed(1)+' '+(top+FH-22)+')'},checks);g.style.setProperty('--t',t.toFixed(2)+'s');
+      mk('circle',{r:10.5,fill:'#16233a',stroke:'#d9b567','stroke-width':2},g);
       mk('path',{d:'M-4.500 0L-1.500 4L5 -4',fill:'none',stroke:'#e8c778','stroke-width':2.6,'stroke-linecap':'round','stroke-linejoin':'round'},g);
     }
+    /* taç: kavisli yelken */
+    var tw=hw(80);
+    mk('path',{d:'M'+(CX-tw-6)+' 82Q'+CX+' 62 '+(CX+tw+6)+' 82',fill:'none',stroke:'#f0d58f','stroke-width':4,'class':'led'},crown);
+    mk('path',{d:'M'+(CX-tw-6)+' 82Q'+CX+' 70 '+(CX+tw+6)+' 82L'+(CX+tw)+' 90Q'+CX+' 78 '+(CX-tw)+' 90Z',fill:'#2d4268',stroke:'#8fa6cc','stroke-width':1.4},crown);
+    mk('path',{d:'M'+(CX-34)+' 74Q'+(CX-6)+' 22 '+(CX+46)+' 6Q'+(CX+14)+' 38 '+(CX+36)+' 74Q'+CX+' 62 '+(CX-34)+' 74Z',fill:'url(#sail)',stroke:'#f0d58f','stroke-width':1.2},crown);
+    /* zemin titreşim çizgileri */
+    [[650,15,.9],[670,9,.5],[688,5,.3]].forEach(function(w,k){
+      var p='M-40 '+w[0];for(var x=-40;x<=400;x+=2){p+='L'+x+' '+(w[0]+w[1]*Math.sin((x/40)*2*Math.PI+k)*(0.55+0.45*Math.sin(x/26+k))).toFixed(1)}
+      var e=mk('path',{d:p,'class':'wv',opacity:w[2]},waves);e.style.animationDuration=(3.2+k*.9)+'s';
+    });
   })();
 (function(){
   var h=document.getElementById('hdr');
