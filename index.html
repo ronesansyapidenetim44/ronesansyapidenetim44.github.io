@@ -85,12 +85,12 @@ nav .btn{padding:11px 24px;color:#fff;font-size:15px}
   radial-gradient(40% 40% at 5% 95%,rgba(86,120,180,.18),transparent 70%);pointer-events:none}
 .hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:48px 48px;animation:drift 50s linear infinite;pointer-events:none}
 @keyframes drift{to{background-position:48px 48px}}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;min-height:700px;position:relative;z-index:1;padding-top:40px;padding-bottom:0}
-.hero-copy{align-self:center;padding:40px 0 80px}
+.hero .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:24px;align-items:end;min-height:800px;position:relative;z-index:1;padding-top:40px;padding-bottom:0}
+.hero-copy{align-self:start;padding:56px 0 40px}
 .hero .eyebrow{color:var(--gold-l)}
-.hero h1{font-size:clamp(40px,5.4vw,72px);font-weight:600;max-width:12ch;color:#fff}
+.hero h1{font-size:clamp(32px,3.7vw,50px);font-weight:600;max-width:13ch;color:#fff;line-height:1.12}
 .hero h1 em{font-style:italic;color:var(--gold-l);font-weight:500}
-.hero p.lead{max-width:48ch;color:#c3cde0;margin:26px 0 34px;font-size:19px}
+.hero p.lead{max-width:40ch;color:#c3cde0;margin:20px 0 28px;font-size:16.5px;line-height:1.65}
 .hero .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
 .hero .btn.ghost:hover{background:#fff;color:var(--navy)}
 .skyline{position:relative;width:100%;align-self:end}
@@ -205,15 +205,15 @@ section{padding:104px 0}
 @media (max-width:980px){.cbox{grid-template-columns:1fr}.cform,.cres{padding:26px 22px}}
 
 /* denetim görseli */
-.insp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:22px;align-items:end;padding-bottom:0}
+.insp{position:relative;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:22px;align-items:end;padding-bottom:0}
 .insp .ground{grid-column:1/-1}
 .bld{width:100%;height:auto;display:block;overflow:visible}
 .part{opacity:0;animation:fade .9s ease var(--t) forwards}
 .fl{fill:#d9b567;opacity:0;animation:flash 2.4s ease var(--t) forwards}
 @keyframes flash{0%{opacity:0}18%{opacity:.34}100%{opacity:.07}}
 .ck{opacity:0;transform-box:fill-box;animation:fade .5s ease var(--t) forwards}
-.scanner{animation:scanup 5.6s cubic-bezier(.45,.05,.55,.95) 1.8s forwards;transform:translateY(540px);opacity:0}
-@keyframes scanup{0%{transform:translateY(540px);opacity:1}92%{opacity:1}100%{transform:translateY(130px);opacity:0}}
+.scanner{animation:scanup 5.8s linear 1.8s forwards;transform:translateY(640px);opacity:0}
+@keyframes scanup{0%{transform:translateY(640px);opacity:1}94%{opacity:1}100%{transform:translateY(66px);opacity:0}}
 .chk{align-self:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px 20px 18px;backdrop-filter:blur(6px);margin-bottom:34px}
 .chk .ct{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold-l);margin-bottom:12px}
 .ci{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.09);font-size:15px;color:#c3cde0}
@@ -225,8 +225,12 @@ section{padding:104px 0}
 @keyframes lit2{to{opacity:1;color:#fff}}
 .ok{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(217,181,103,.14);border:1px solid rgba(217,181,103,.5);color:#fff;font-weight:700;font-size:15px;opacity:0;animation:fade .7s ease var(--t) forwards}
 .ok svg{width:24px;height:24px;flex:none}
-@media (max-width:620px){.insp{grid-template-columns:1fr}.bld{max-width:280px;margin:0 auto}.chk{margin-bottom:24px}}
-@media (prefers-reduced-motion:reduce){.part,.ck,.ok{opacity:1}.fl{opacity:.07}.scanner{display:none}.ci i{background:var(--gold-l);border-color:var(--gold-l)}.ci i::after{transform:rotate(45deg) scale(1)}.ci span{opacity:1}}
+.pn{fill:#243b61}.pn.l{fill:#f2d890;opacity:0;animation:lighton .8s ease var(--t) forwards}
+@keyframes lighton{to{opacity:.92}}
+.led{animation:blink2 3s ease-in-out infinite}@keyframes blink2{50%{opacity:.55}}
+.ln{stroke:#7f99c4;stroke-width:1.2;opacity:.55}.bal{stroke:#f0d58f;stroke-width:2.2;opacity:.85}
+@media (max-width:620px){.insp{grid-template-columns:1fr}.bld{max-width:330px;margin:0 auto}.chk{margin-bottom:24px}}
+@media (prefers-reduced-motion:reduce){.pn.l{opacity:.92}.part,.ck,.ok{opacity:1}.fl{opacity:.07}.scanner{display:none}.ci i{background:var(--gold-l);border-color:var(--gold-l)}.ci i::after{transform:rotate(45deg) scale(1)}.ci span{opacity:1}}
 
 footer{background:var(--navy-d);color:#8e9bb3;font-size:14.5px;padding:24px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -237,7 +241,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .cards .rv:nth-child(3n){transition-delay:.2s}
 
 @media (max-width:980px){
-  .hero .wrap{grid-template-columns:1fr;min-height:0;gap:8px;padding-top:24px}.hero-copy{padding:24px 0 8px}.skyline{max-width:520px;margin:0 auto}
+  .hero .wrap{grid-template-columns:1fr;min-height:0;gap:8px;padding-top:24px}.hero h1{font-size:clamp(32px,8vw,46px)}.hero-copy{padding:24px 0 8px}.skyline{max-width:520px;margin:0 auto}
   .cards{grid-template-columns:1fr 1fr}
   .steps{grid-template-columns:1fr;gap:6px}
   .steps::before,.steps::after{left:27px;right:auto;top:0;bottom:0;width:2px;height:auto}
@@ -295,54 +299,60 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
 
       <div class="insp">
-        <svg class="bld" viewBox="0 0 300 560" role="img" aria-label="Kat kat kontrol edilen sağlam bir yapı" xmlns="http://www.w3.org/2000/svg">
-          <defs><linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b567" stop-opacity="0"/><stop offset="1" stop-color="#e8c778" stop-opacity=".55"/></linearGradient></defs>
-          <!-- temel -->
-          <g class="part" style="--t:1.2s">
-            <rect x="20" y="500" width="260" height="22" fill="#2d4268" stroke="#5a739c" stroke-width="1.4"/>
-            <path d="M50 522V548M110 522V548M170 522V548M230 522V548" stroke="#5a739c" stroke-width="3"/>
+        <svg class="bld" viewBox="0 0 360 700" role="img" aria-label="Kat kat kontrol edilen modern bir rezidans yapısı" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5a8c"/><stop offset=".55" stop-color="#1f3558"/><stop offset="1" stop-color="#172844"/></linearGradient>
+            <linearGradient id="wing" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#25395d"/><stop offset="1" stop-color="#14213a"/></linearGradient>
+            <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b567" stop-opacity="0"/><stop offset="1" stop-color="#f0d58f" stop-opacity=".6"/></linearGradient>
+            <linearGradient id="refl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".13"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+            <radialGradient id="halo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#d9b567" stop-opacity=".35"/><stop offset="1" stop-color="#d9b567" stop-opacity="0"/></radialGradient>
+            <clipPath id="tclip"><rect x="62" y="70" width="236" height="530"/></clipPath>
+          </defs>
+          <ellipse cx="180" cy="640" rx="190" ry="34" fill="url(#halo)"/>
+          <!-- yan bloklar -->
+          <g class="part" style="--t:.3s">
+            <rect x="12" y="402" width="50" height="198" fill="url(#wing)" stroke="#3d5681" stroke-width="1.2"/>
+            <rect x="298" y="336" width="52" height="264" fill="url(#wing)" stroke="#3d5681" stroke-width="1.2"/>
+            <path d="M12 402H62M298 336H350" stroke="#d9b567" stroke-width="2" opacity=".7"/>
           </g>
-          <!-- katlar -->
-          <g class="part" style="--t:2.0s"><rect x="40" y="430" width="220" height="70" fill="#1d2f4f" stroke="#5a739c" stroke-width="1.6"/>
-            <path d="M40 430H260M40 500H260" stroke="#8fa6cc" stroke-width="3"/>
-            <path d="M75 440h30v22h-30zM135 440h30v22h-30zM195 440h30v22h-30z" fill="#2d4268"/></g>
-          <rect class="fl" x="40" y="430" width="220" height="70" style="--t:2.6s"/>
-          <g class="ck" style="--t:2.6s" transform="translate(150 482)"><circle r="13" fill="#16233a" stroke="#d9b567" stroke-width="2"/><path d="M-6 0L-2 5L7 -5" fill="none" stroke="#e8c778" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <g class="part" style="--t:2.8s"><rect x="40" y="360" width="220" height="70" fill="#1d2f4f" stroke="#5a739c" stroke-width="1.6"/>
-            <path d="M40 360H260M40 430H260" stroke="#8fa6cc" stroke-width="3"/>
-            <path d="M75 370h30v22h-30zM135 370h30v22h-30zM195 370h30v22h-30z" fill="#2d4268"/></g>
-          <rect class="fl" x="40" y="360" width="220" height="70" style="--t:3.4s"/>
-          <g class="ck" style="--t:3.4s" transform="translate(150 412)"><circle r="13" fill="#16233a" stroke="#d9b567" stroke-width="2"/><path d="M-6 0L-2 5L7 -5" fill="none" stroke="#e8c778" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <g class="part" style="--t:3.6s"><rect x="40" y="290" width="220" height="70" fill="#1d2f4f" stroke="#5a739c" stroke-width="1.6"/>
-            <path d="M40 290H260M40 360H260" stroke="#8fa6cc" stroke-width="3"/>
-            <path d="M75 300h30v22h-30zM135 300h30v22h-30zM195 300h30v22h-30z" fill="#2d4268"/></g>
-          <rect class="fl" x="40" y="290" width="220" height="70" style="--t:4.2s"/>
-          <g class="ck" style="--t:4.2s" transform="translate(150 342)"><circle r="13" fill="#16233a" stroke="#d9b567" stroke-width="2"/><path d="M-6 0L-2 5L7 -5" fill="none" stroke="#e8c778" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <g class="part" style="--t:4.4s"><rect x="40" y="220" width="220" height="70" fill="#1d2f4f" stroke="#5a739c" stroke-width="1.6"/>
-            <path d="M40 220H260M40 290H260" stroke="#8fa6cc" stroke-width="3"/>
-            <path d="M75 230h30v22h-30zM135 230h30v22h-30zM195 230h30v22h-30z" fill="#2d4268"/></g>
-          <rect class="fl" x="40" y="220" width="220" height="70" style="--t:5.0s"/>
-          <g class="ck" style="--t:5.0s" transform="translate(150 272)"><circle r="13" fill="#16233a" stroke="#d9b567" stroke-width="2"/><path d="M-6 0L-2 5L7 -5" fill="none" stroke="#e8c778" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <g class="part" style="--t:5.2s"><rect x="40" y="150" width="220" height="70" fill="#1d2f4f" stroke="#5a739c" stroke-width="1.6"/>
-            <path d="M40 150H260M40 220H260" stroke="#8fa6cc" stroke-width="3"/>
-            <path d="M75 160h30v22h-30zM135 160h30v22h-30zM195 160h30v22h-30z" fill="#2d4268"/></g>
-          <rect class="fl" x="40" y="150" width="220" height="70" style="--t:5.8s"/>
-          <g class="ck" style="--t:5.8s" transform="translate(150 202)"><circle r="13" fill="#16233a" stroke="#d9b567" stroke-width="2"/><path d="M-6 0L-2 5L7 -5" fill="none" stroke="#e8c778" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
-          <!-- çatı -->
-          <g class="part" style="--t:5.4s"><path d="M30 150H270L255 128H45Z" fill="#2d4268" stroke="#8fa6cc" stroke-width="1.8"/></g>
-          <!-- taşıyıcı kolonlar (öne çıkan) -->
-          <path class="col" d="M40 500V150M260 500V150M150 500V150" stroke="#d9b567" stroke-width="3" fill="none" opacity=".0"/>
-          <!-- tarama çizgisi -->
-          <g class="scanner"><rect x="10" y="-30" width="280" height="30" fill="url(#scan)"/><path d="M10 0H290" stroke="#e8c778" stroke-width="2.5"/></g>
+          <g id="wings"></g>
+          <!-- temel -->
+          <g class="part" style="--t:.6s">
+            <rect x="4" y="600" width="352" height="22" fill="#2d4268" stroke="#5a739c" stroke-width="1.4"/>
+            <path d="M40 622V656M100 622V656M160 622V656M220 622V656M280 622V656M330 622V656" stroke="#5a739c" stroke-width="3"/>
+          </g>
+          <!-- ana kule cephesi -->
+          <g class="part" style="--t:.9s">
+            <rect x="62" y="70" width="236" height="530" fill="url(#glass)" stroke="#6f8bb8" stroke-width="1.6"/>
+          </g>
+          <g id="panes" clip-path="url(#tclip)"></g>
+          <g id="lines"></g>
+          <rect x="62" y="70" width="236" height="530" fill="url(#refl)" class="part" style="--t:1.4s" clip-path="url(#tclip)" opacity=".9"/>
+          <!-- taç ve çatı -->
+          <g class="part" style="--t:1.3s">
+            <rect x="52" y="58" width="256" height="14" fill="#2d4268" stroke="#8fa6cc" stroke-width="1.6"/>
+            <rect x="92" y="38" width="176" height="20" fill="#1f3558" stroke="#8fa6cc" stroke-width="1.4"/>
+            <path d="M92 48H268" stroke="#f0d58f" stroke-width="3" class="led"/>
+            <path d="M180 38V8" stroke="#d9b567" stroke-width="2.4"/><circle cx="180" cy="6" r="4" fill="#f0d58f" class="led"/>
+          </g>
+          <!-- giriş / lobi -->
+          <g class="part" style="--t:1.6s">
+            <rect x="130" y="560" width="100" height="40" fill="#f0d58f" opacity=".82"/>
+            <path d="M130 560V600M155 560V600M180 560V600M205 560V600M230 560V600" stroke="#7a5d1b" stroke-width="1.6"/>
+            <path d="M114 556H246V564H114Z" fill="#16233a" stroke="#d9b567" stroke-width="1.6"/>
+          </g>
+          <g id="checks"></g>
+          <!-- tarama -->
+          <g class="scanner"><rect x="0" y="-36" width="360" height="36" fill="url(#scan)"/><path d="M0 0H360" stroke="#f0d58f" stroke-width="2.6"/></g>
         </svg>
         <div class="chk" role="list">
           <div class="ct">Denetim kontrol listesi</div>
-          <div class="ci" role="listitem" style="--t:1.8s"><i></i><span>Temel ve zemin</span></div>
+          <div class="ci" role="listitem" style="--t:1.9s"><i></i><span>Temel ve zemin</span></div>
           <div class="ci" role="listitem" style="--t:3.4s"><i></i><span>Taşıyıcı sistem</span></div>
-          <div class="ci" role="listitem" style="--t:4.6s"><i></i><span>Beton ve donatı testleri</span></div>
-          <div class="ci" role="listitem" style="--t:5.8s"><i></i><span>Kat ve döşemeler</span></div>
-          <div class="ci" role="listitem" style="--t:6.8s"><i></i><span>Çatı ve son kontrol</span></div>
-          <div class="ok" style="--t:7.8s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z" fill="none" stroke="#e8c778" stroke-width="1.8"/><path d="M8 12l3 3 5-6" fill="none" stroke="#e8c778" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Denetim onaylandı</div>
+          <div class="ci" role="listitem" style="--t:4.7s"><i></i><span>Beton ve donatı testleri</span></div>
+          <div class="ci" role="listitem" style="--t:6.0s"><i></i><span>Kat ve döşemeler</span></div>
+          <div class="ci" role="listitem" style="--t:7.2s"><i></i><span>Çatı ve son kontrol</span></div>
+          <div class="ok" style="--t:8.2s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z" fill="none" stroke="#e8c778" stroke-width="1.8"/><path d="M8 12l3 3 5-6" fill="none" stroke="#e8c778" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Denetim onaylandı</div>
         </div>
         <div class="ground"></div>
       </div>
@@ -543,6 +553,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     calc();
   })();
 
+
+  (function(){
+    var NS='http://www.w3.org/2000/svg',X0=62,W=236,FL=8,FH=66,BASE=600,COLS=8;
+    function mk(n,at,p){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);p.appendChild(e);return e}
+    var panes=document.getElementById('panes'),lines=document.getElementById('lines'),checks=document.getElementById('checks'),wings=document.getElementById('wings');
+    if(!panes)return;
+    var cw=W/COLS;
+    function tFor(yc){return 1.8+(640-yc)/(640-66)*5.8}
+    for(var f=0;f<FL;f++){
+      var top=BASE-(f+1)*FH,yc=top+FH/2,t=tFor(yc);
+      for(var c=0;c<COLS;c++){
+        var lit=Math.random()<.58;
+        var r=mk('rect',{x:X0+c*cw+4,y:top+12,width:cw-8,height:FH-26,rx:1.5,'class':'pn'+(lit?' l':'')},panes);
+        if(lit)r.style.setProperty('--t',(t+Math.random()*.5).toFixed(2)+'s');
+      }
+      mk('path',{d:'M'+(X0-8)+' '+(top+FH-8)+'H'+(X0+W+8),'class':'bal'},lines);
+      mk('path',{d:'M'+X0+' '+top+'H'+(X0+W),'class':'ln'},lines);
+      var g=mk('g',{'class':'ck',transform:'translate('+(X0+W-24)+' '+(top+FH-30)+')'},checks);g.style.setProperty('--t',t.toFixed(2)+'s');
+      mk('circle',{r:12,fill:'#16233a',stroke:'#d9b567','stroke-width':2},g);
+      mk('path',{d:'M-5 0L-1.500 4.500L6 -4.500',fill:'none',stroke:'#e8c778','stroke-width':2.8,'stroke-linecap':'round','stroke-linejoin':'round'},g);
+    }
+    for(var c=1;c<COLS;c++)mk('path',{d:'M'+(X0+c*cw)+' 70V560','class':'ln',opacity:.35},lines);
+    /* yan bloklar: küçük pencereler */
+    [[12,402,50,198],[298,336,52,264]].forEach(function(w){
+      for(var y=w[1]+12;y<BASE-14;y+=22)for(var x=w[0]+8;x<w[0]+w[2]-10;x+=16){
+        var l=Math.random()<.45;var r=mk('rect',{x:x,y:y,width:9,height:11,rx:1,'class':'pn'+(l?' l':'')},wings);
+        if(l)r.style.setProperty('--t',(2+Math.random()*5).toFixed(2)+'s');
+      }
+    });
+  })();
 (function(){
   var h=document.getElementById('hdr');
   function s(){h.classList.toggle('scrolled',window.scrollY>8)}
