@@ -262,7 +262,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <div class="hero-copy">
         <span class="eyebrow">Rönesans Yapı Denetim</span>
-        <h1>Sağlam yapılar, <em>titiz</em> denetimle yükselir.</h1>
+        <h1>Temelden çatıya <em>titiz</em> denetim.</h1>
         <p class="lead">Projenin ilk kontrolünden yapı kullanma iznine kadar şantiyenizi mevzuata, deprem yönetmeliğine ve proje esaslarına uygun, bağımsız ve belgeli biçimde denetliyoruz.</p>
         <div class="cta">
           <a class="btn gold" href="#iletisim">Teklif isteyin</a>
@@ -361,7 +361,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div class="f">
             <label for="cls">Yapı türü</label>
             <select id="cls"></select>
-            <small>Sınıf, kat sayısına değil yapı yüksekliğine göre belirlenir. Sınırdaki yapılarda kesin sınıf proje kotlarına bakılarak netleşir.</small>
+            <small>Yapı sınıfı onaylı projeye göre kesinleşir. Hesaplama 4708 sayılı Kanun ve Yapı Denetimi Uygulama Yönetmeliği esaslarına göre yapılır.</small>
           </div>
           <div class="f">
             <label for="area">Toplam inşaat alanı (m²)</label>
@@ -371,9 +371,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div class="f" style="margin-bottom:0">
             <label for="dur">Tahmini inşaat süresi</label>
             <select id="dur">
-              <option value="1">12 ay ve altı</option>
-              <option value="2">18 ay</option>
-              <option value="3">24 ay ve üzeri</option>
+              <option value="1">1 yıl</option>
+              <option value="2" selected>2 yıl</option>
+              <option value="3">3 yıl</option>
+              <option value="4">4 yıl</option>
+              <option value="5">5 yıl</option>
             </select>
           </div>
         </form>
@@ -384,8 +386,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div style="margin-top:18px">
             <div class="row"><span>Yaklaşık yapı maliyeti</span><b id="o1">–</b></div>
             <div class="row"><span>Uygulanan oran</span><b id="o2">–</b></div>
+            <div class="row"><span>KDV (%20)</span><b id="o3">–</b></div>
+            <div class="row"><span>Toplam (KDV dahil)</span><b id="o4">–</b></div>
           </div>
-          <p class="note">Bu tutar bilgi amaçlı bir tahmindir. Resmî hizmet bedeli; güncel yapı yaklaşık birim maliyetlerine, yapının özelliklerine ve sözleşmeye göre kesinleşir.</p>
+          <p class="note">Bu tutar bilgi amaçlı bir tahmindir. Kesin bedel; onaylı projelere, ruhsat bilgilerine ve imzalanan hizmet sözleşmesine göre belirlenir. 500 m² ve altı yapılarda oran daha yüksek olabilir.</p>
           <a class="btn gold" href="#iletisim">Kesin teklif isteyin</a>
         </div>
       </div>
@@ -471,18 +475,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   })();
 
   (function(){
-    /* Güncelleme için: birim maliyetler (TL/m², 2026 tebliği) ve oranlar tek yerde */
+    /* Güncelleme için: yönetmelik m.26 – grup birim maliyetleri (TL/m²) her yıl güncellenir; 2026: 5.000/15.000/25.000 × 1,2928 */
     var CLASSES=[
-      ['III-A · Apartman, 3 kata kadar',19800],
-      ['III-B · Apartman, 21,50 m yüksekliğe kadar',21050],
-      ['III-C · Apartman, 21,50–30,50 m',23400],
-      ['IV-A · Yüksek apartman/rezidans, 30,50–51,50 m',26450],
-      ['II-C · Basit yapı, ticari/depo (hafif)',15100]
+      ['3/A · Konut (3 kat ve altı), kreş',19392],
+      ['3/B · Apartman / çok katlı konut, iş merkezi, okul',19392],
+      ['3/C · Lise, öğrenci yurdu',19392],
+      ['4/A · AVM, fakülte binası',32320],
+      ['4/C · Hastane (200 yatak altı), adliye',32320],
+      ['1–2 · Depo, hangar, basit yapı',6464]
     ];
-    function rate(area,d){
-      var r=area<=1000?[1.75,1.84,1.92]:area<=50000?[1.50,1.58,1.66]:[1.25,1.31,1.38];
-      return r[d-1];
-    }
+    var RATES={1:[1.75,1.50,1.25],2:[1.84,1.58,1.31],3:[1.93,1.65,1.38],4:[2.03,1.74,1.45],5:[2.13,1.82,1.52]};
+    function rate(area,d){return RATES[d][area<=1000?0:area<=50000?1:2]}
     var cls=document.getElementById('cls'),area=document.getElementById('area'),dur=document.getElementById('dur');
     CLASSES.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];cls.appendChild(o)});
     var nf=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0});
@@ -495,9 +498,18 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       document.getElementById('out').textContent='≈ '+nf.format(fee)+' ₺';
       document.getElementById('o1').textContent=nf.format(cost)+' ₺';
       document.getElementById('o2').textContent='%'+String(r).replace('.',',');
+      var raw=cost*r/100;document.getElementById('o3').textContent=nf.format(Math.round(raw*0.2/1000)*1000)+' ₺';document.getElementById('o4').textContent=nf.format(Math.round(raw*1.2/1000)*1000)+' ₺';
     }
     ['input','change'].forEach(function(ev){[cls,area,dur].forEach(function(e){e.addEventListener(ev,calc)})});
     calc();
+  })();
+
+  (function(){
+    var tw=[].slice.call(document.querySelectorAll('.tw')),f=[.06,.02,.045,.08];
+    if(!tw.length||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    var t=false;
+    function u(){t=false;var y=Math.min(window.scrollY,700)/700*90;tw.forEach(function(e,i){e.style.translate='0 '+(y*f[i]*10/6).toFixed(1)+'px'})}
+    window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});
   })();
 (function(){
   var h=document.getElementById('hdr');
