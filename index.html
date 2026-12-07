@@ -204,6 +204,30 @@ section{padding:104px 0}
 .cres .btn{align-self:flex-start;box-shadow:none}
 @media (max-width:980px){.cbox{grid-template-columns:1fr}.cform,.cres{padding:26px 22px}}
 
+/* denetim görseli */
+.insp{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:22px;align-items:end;padding-bottom:0}
+.insp .ground{grid-column:1/-1}
+.bld{width:100%;height:auto;display:block;overflow:visible}
+.part{opacity:0;animation:fade .9s ease var(--t) forwards}
+.fl{fill:#d9b567;opacity:0;animation:flash 2.4s ease var(--t) forwards}
+@keyframes flash{0%{opacity:0}18%{opacity:.34}100%{opacity:.07}}
+.ck{opacity:0;transform-box:fill-box;animation:fade .5s ease var(--t) forwards}
+.scanner{animation:scanup 5.6s cubic-bezier(.45,.05,.55,.95) 1.8s forwards;transform:translateY(540px);opacity:0}
+@keyframes scanup{0%{transform:translateY(540px);opacity:1}92%{opacity:1}100%{transform:translateY(130px);opacity:0}}
+.chk{align-self:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:20px 20px 18px;backdrop-filter:blur(6px);margin-bottom:34px}
+.chk .ct{font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold-l);margin-bottom:12px}
+.ci{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.09);font-size:15px;color:#c3cde0}
+.ci i{flex:0 0 22px;height:22px;border-radius:50%;border:1.8px solid rgba(255,255,255,.3);position:relative;animation:tick .5s ease var(--t) forwards}
+.ci i::after{content:"";position:absolute;left:6px;top:3px;width:5px;height:10px;border:solid #16233a;border-width:0 2.4px 2.4px 0;transform:rotate(45deg) scale(0);animation:tk .4s ease var(--t) forwards}
+.ci span{opacity:.7;animation:lit2 .5s ease var(--t) forwards}
+@keyframes tick{to{background:var(--gold-l);border-color:var(--gold-l)}}
+@keyframes tk{to{transform:rotate(45deg) scale(1)}}
+@keyframes lit2{to{opacity:1;color:#fff}}
+.ok{display:flex;align-items:center;gap:10px;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(217,181,103,.14);border:1px solid rgba(217,181,103,.5);color:#fff;font-weight:700;font-size:15px;opacity:0;animation:fade .7s ease var(--t) forwards}
+.ok svg{width:24px;height:24px;flex:none}
+@media (max-width:620px){.insp{grid-template-columns:1fr}.bld{max-width:280px;margin:0 auto}.chk{margin-bottom:24px}}
+@media (prefers-reduced-motion:reduce){.part,.ck,.ok{opacity:1}.fl{opacity:.07}.scanner{display:none}.ci i{background:var(--gold-l);border-color:var(--gold-l)}.ci i::after{transform:rotate(45deg) scale(1)}.ci span{opacity:1}}
+
 footer{background:var(--navy-d);color:#8e9bb3;font-size:14.5px;padding:24px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
@@ -262,7 +286,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap">
       <div class="hero-copy">
         <span class="eyebrow">Rönesans Yapı Denetim</span>
-        <h1>Temelden çatıya <em>titiz</em> denetim.</h1>
+        <h1>Güvenli yapılar, <em>titiz</em> denetimle doğar.</h1>
         <p class="lead">Projenin ilk kontrolünden yapı kullanma iznine kadar şantiyenizi mevzuata, deprem yönetmeliğine ve proje esaslarına uygun, bağımsız ve belgeli biçimde denetliyoruz.</p>
         <div class="cta">
           <a class="btn gold" href="#iletisim">Teklif isteyin</a>
@@ -270,25 +294,56 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         </div>
       </div>
 
-      <div class="skyline" aria-hidden="true">
-        <svg viewBox="0 0 560 560" xmlns="http://www.w3.org/2000/svg" id="sky">
-          <defs>
-            <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d4268"/><stop offset="1" stop-color="#15223a"/></linearGradient>
-            <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-            <clipPath id="clipAll"><rect x="0" y="0" width="560" height="560"/></clipPath>
-          </defs>
-          <g id="towers" clip-path="url(#clipAll)">
-            <g class="tw t1"><rect x="20" y="300" width="110" height="260" fill="url(#tg)" stroke="#42587f" stroke-width="1.2"/><g data-x="20" data-y="300" data-w="110" data-h="260"></g></g>
-            <g class="tw t2"><rect x="140" y="120" width="130" height="440" fill="url(#tg)" stroke="#5a739c" stroke-width="1.2"/><g data-x="140" data-y="120" data-w="130" data-h="440"></g></g>
-            <g class="tw t3"><rect x="282" y="210" width="110" height="350" fill="url(#tg)" stroke="#42587f" stroke-width="1.2"/><g data-x="282" data-y="210" data-w="110" data-h="350"></g></g>
-            <g class="tw t4"><rect x="404" y="340" width="130" height="220" fill="url(#tg)" stroke="#42587f" stroke-width="1.2"/><g data-x="404" data-y="340" data-w="130" data-h="220"></g></g>
+      <div class="insp">
+        <svg class="bld" viewBox="0 0 300 560" role="img" aria-label="Kat kat kontrol edilen sağlam bir yapı" xmlns="http://www.w3.org/2000/svg">
+          <defs><linearGradient id="scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b567" stop-opacity="0"/><stop offset="1" stop-color="#e8c778" stop-opacity=".55"/></linearGradient></defs>
+          <!-- temel -->
+          <g class="part" style="--t:1.2s">
+            <rect x="20" y="500" width="260" height="22" fill="#2d4268" stroke="#5a739c" stroke-width="1.4"/>
+            <path d="M50 522V548M110 522V548M170 522V548M230 522V548" stroke="#5a739c" stroke-width="3"/>
           </g>
-          <g class="badge" transform="translate(205 62)">
-            <path d="M0 -34L28 -22V2C28 18 14 30 0 36C-14 30 -28 18 -28 2V-22Z" fill="#16233a" stroke="#d9b567" stroke-width="2.5"/>
-            <path d="M-12 1L-3 10L14 -9" fill="none" stroke="#e8c778" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </g>
-          <rect class="sweep" x="0" y="100" width="90" height="460" fill="url(#sw)" transform="skewX(-14)"/>
+          <!-- katlar -->
+          <g class="part" style="--t:2.0s"><rect x="40" y="430" width="220" height="70" fill="#1d2f4f" stroke="#5a739c" stroke-width="1.6"/>
+            <path d="M40 430H260M40 500H260" stroke="#8fa6cc" stroke-width="3"/>
+            <path d="M75 440h30v22h-30zM135 440h30v22h-30zM195 440h30v22h-30z" fill="#2d4268"/></g>
+          <rect class="fl" x="40" y="430" width="220" height="70" style="--t:2.6s"/>
+          <g class="ck" style="--t:2.6s" transform="translate(150 482)"><circle r="13" fill="#16233a" stroke="#d9b567" stroke-width="2"/><path d="M-6 0L-2 5L7 -5" fill="none" stroke="#e8c778" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="part" style="--t:2.8s"><rect x="40" y="360" width="220" height="70" fill="#1d2f4f" stroke="#5a739c" stroke-width="1.6"/>
+            <path d="M40 360H260M40 430H260" stroke="#8fa6cc" stroke-width="3"/>
+            <path d="M75 370h30v22h-30zM135 370h30v22h-30zM195 370h30v22h-30z" fill="#2d4268"/></g>
+          <rect class="fl" x="40" y="360" width="220" height="70" style="--t:3.4s"/>
+          <g class="ck" style="--t:3.4s" transform="translate(150 412)"><circle r="13" fill="#16233a" stroke="#d9b567" stroke-width="2"/><path d="M-6 0L-2 5L7 -5" fill="none" stroke="#e8c778" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="part" style="--t:3.6s"><rect x="40" y="290" width="220" height="70" fill="#1d2f4f" stroke="#5a739c" stroke-width="1.6"/>
+            <path d="M40 290H260M40 360H260" stroke="#8fa6cc" stroke-width="3"/>
+            <path d="M75 300h30v22h-30zM135 300h30v22h-30zM195 300h30v22h-30z" fill="#2d4268"/></g>
+          <rect class="fl" x="40" y="290" width="220" height="70" style="--t:4.2s"/>
+          <g class="ck" style="--t:4.2s" transform="translate(150 342)"><circle r="13" fill="#16233a" stroke="#d9b567" stroke-width="2"/><path d="M-6 0L-2 5L7 -5" fill="none" stroke="#e8c778" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="part" style="--t:4.4s"><rect x="40" y="220" width="220" height="70" fill="#1d2f4f" stroke="#5a739c" stroke-width="1.6"/>
+            <path d="M40 220H260M40 290H260" stroke="#8fa6cc" stroke-width="3"/>
+            <path d="M75 230h30v22h-30zM135 230h30v22h-30zM195 230h30v22h-30z" fill="#2d4268"/></g>
+          <rect class="fl" x="40" y="220" width="220" height="70" style="--t:5.0s"/>
+          <g class="ck" style="--t:5.0s" transform="translate(150 272)"><circle r="13" fill="#16233a" stroke="#d9b567" stroke-width="2"/><path d="M-6 0L-2 5L7 -5" fill="none" stroke="#e8c778" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <g class="part" style="--t:5.2s"><rect x="40" y="150" width="220" height="70" fill="#1d2f4f" stroke="#5a739c" stroke-width="1.6"/>
+            <path d="M40 150H260M40 220H260" stroke="#8fa6cc" stroke-width="3"/>
+            <path d="M75 160h30v22h-30zM135 160h30v22h-30zM195 160h30v22h-30z" fill="#2d4268"/></g>
+          <rect class="fl" x="40" y="150" width="220" height="70" style="--t:5.8s"/>
+          <g class="ck" style="--t:5.8s" transform="translate(150 202)"><circle r="13" fill="#16233a" stroke="#d9b567" stroke-width="2"/><path d="M-6 0L-2 5L7 -5" fill="none" stroke="#e8c778" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+          <!-- çatı -->
+          <g class="part" style="--t:5.4s"><path d="M30 150H270L255 128H45Z" fill="#2d4268" stroke="#8fa6cc" stroke-width="1.8"/></g>
+          <!-- taşıyıcı kolonlar (öne çıkan) -->
+          <path class="col" d="M40 500V150M260 500V150M150 500V150" stroke="#d9b567" stroke-width="3" fill="none" opacity=".0"/>
+          <!-- tarama çizgisi -->
+          <g class="scanner"><rect x="10" y="-30" width="280" height="30" fill="url(#scan)"/><path d="M10 0H290" stroke="#e8c778" stroke-width="2.5"/></g>
         </svg>
+        <div class="chk" role="list">
+          <div class="ct">Denetim kontrol listesi</div>
+          <div class="ci" role="listitem" style="--t:1.8s"><i></i><span>Temel ve zemin</span></div>
+          <div class="ci" role="listitem" style="--t:3.4s"><i></i><span>Taşıyıcı sistem</span></div>
+          <div class="ci" role="listitem" style="--t:4.6s"><i></i><span>Beton ve donatı testleri</span></div>
+          <div class="ci" role="listitem" style="--t:5.8s"><i></i><span>Kat ve döşemeler</span></div>
+          <div class="ci" role="listitem" style="--t:6.8s"><i></i><span>Çatı ve son kontrol</span></div>
+          <div class="ok" style="--t:7.8s"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.500 9-8 11-4.500-2-8-6-8-11V5z" fill="none" stroke="#e8c778" stroke-width="1.8"/><path d="M8 12l3 3 5-6" fill="none" stroke="#e8c778" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Denetim onaylandı</div>
+        </div>
         <div class="ground"></div>
       </div>
     </div>
@@ -457,22 +512,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <script>
 
-  (function(){
-    var NS='http://www.w3.org/2000/svg';
-    document.querySelectorAll('#towers g[data-x]').forEach(function(g,gi){
-      var x=+g.dataset.x,y=+g.dataset.y,w=+g.dataset.w,h=+g.dataset.h;
-      var cols=Math.floor((w-16)/16),rows=Math.floor((h-24)/22);
-      var ox=x+(w-cols*16+6)/2;
-      for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
-        var e=document.createElementNS(NS,'rect');
-        e.setAttribute('x',ox+c*16);e.setAttribute('y',y+14+r*22);e.setAttribute('width',9);e.setAttribute('height',12);e.setAttribute('rx',1.5);
-        e.setAttribute('class','win'+(Math.random()<.34?' on':''));
-        if(e.getAttribute('class').indexOf('on')>-1)e.style.animationDelay=(Math.random()*4+2.4).toFixed(2)+'s',e.style.animationDuration=(2.4+Math.random()*3).toFixed(2)+'s';
-        else e.style.opacity=.06;
-        g.appendChild(e);
-      }
-    });
-  })();
 
   (function(){
     /* Güncelleme için: yönetmelik m.26 – grup birim maliyetleri (TL/m²) her yıl güncellenir; 2026: 5.000/15.000/25.000 × 1,2928 */
@@ -504,13 +543,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     calc();
   })();
 
-  (function(){
-    var tw=[].slice.call(document.querySelectorAll('.tw')),f=[.06,.02,.045,.08];
-    if(!tw.length||window.matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-    var t=false;
-    function u(){t=false;var y=Math.min(window.scrollY,700)/700*90;tw.forEach(function(e,i){e.style.translate='0 '+(y*f[i]*10/6).toFixed(1)+'px'})}
-    window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(u)}},{passive:true});
-  })();
 (function(){
   var h=document.getElementById('hdr');
   function s(){h.classList.toggle('scrolled',window.scrollY>8)}
