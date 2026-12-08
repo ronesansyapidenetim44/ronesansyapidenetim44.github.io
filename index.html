@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://www.xn--rnesansyapdenetim-zzb44i.com.tr/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,7 +46,7 @@
   --navy:#16233a; --navy-d:#0f1a2c; --navy-2:#223454;
   --gold:#b8913f; --gold-l:#d9b567; --gold-text:#80601c;
   --ivory:#f8f5ee; --paper:#fffdf9; --ink:#1b2332; --muted:#566074; --line:#e4dfd2;
-  --head:"Fraunces",Georgia,"Times New Roman",serif;
+  --head:"Manrope",system-ui,sans-serif;
   --body:"Manrope",system-ui,sans-serif;
   --r:18px;
 }
@@ -374,6 +374,14 @@ nav a.btn:hover{background:var(--gold-l);transform:none;box-shadow:none}
 .cx-form input:focus,.cx-form select:focus,.cx-form textarea:focus{border-color:var(--gold-l)}
 .cx-form .btn{border:0;cursor:pointer;margin-top:4px}
 .cx-form .err{border-color:#e58a7a!important}
+/* tek yazı ailesi: Manrope */
+h1,h2,h3{font-weight:700;letter-spacing:-.02em}
+.head h2{font-size:clamp(28px,3.4vw,40px)}
+.hero h1 em{font-style:normal;font-weight:700}
+.strip b{font-weight:700;font-size:20px}
+.cx-form h3{font-family:inherit;font-weight:700}
+.contact h2{font-weight:700}
+.cx{grid-template-columns:1fr;max-width:760px}
 </style>
 </head>
 <body>
@@ -581,15 +589,6 @@ nav a.btn:hover{background:var(--gold-l);transform:none;box-shadow:none}
             <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Karakavak+Mahallesi+Bahçelievler+Caddesi+No+11B+Yeşilyurt+Malatya" target="_blank" rel="noopener">Yol tarifi al</a>
           </div>
         </div>
-        <form class="cx-form" id="tform" novalidate>
-          <h3>Teklif talebi</h3>
-          <p>Bilgilerinizi bırakın, WhatsApp üzerinden bize iletin.</p>
-          <label>Ad soyad<input name="ad" autocomplete="name" required></label>
-          <label>Telefon<input name="tel" type="tel" autocomplete="tel" required></label>
-          <label>Yapı türü<select name="tur"><option>Konut</option><option>Ticari / iş yeri</option><option>Sanayi / depo</option><option>Diğer</option></select></label>
-          <label>Mesajınız<textarea name="msj" rows="3" placeholder="Ada/parsel, yaklaşık inşaat alanı gibi bilgileri yazabilirsiniz"></textarea></label>
-          <button type="submit" class="btn gold">WhatsApp ile gönder</button>
-        </form>
       </div>
     </div>
   </section>
@@ -720,18 +719,6 @@ nav a.btn:hover{background:var(--gold-l);transform:none;box-shadow:none}
   var w=document.createElement('div');w.className='tsw';
   [['lacivert','Lacivert'],['bordo','Bordo'],['kiremit','Kiremit'],['yesil','Yeşil']].forEach(function(a){var b=document.createElement('button');b.textContent=a[1];b.dataset.t=a[0];b.onclick=function(){set(a[0])};w.appendChild(b)});
   document.body.appendChild(w);set(t);
-})();
-</script>
-<script>
-(function(){
-  var f=document.getElementById('tform');if(!f)return;
-  f.addEventListener('submit',function(e){
-    e.preventDefault();var ok=true;
-    ['ad','tel'].forEach(function(n){var i=f.elements[n];var bad=!i.value.trim();i.classList.toggle('err',bad);if(bad)ok=false});
-    if(!ok)return;
-    var m='Merhaba, teklif almak istiyorum.%0AAd soyad: '+encodeURIComponent(f.ad.value.trim())+'%0ATelefon: '+encodeURIComponent(f.tel.value.trim())+'%0AYapı türü: '+encodeURIComponent(f.tur.value)+(f.msj.value.trim()?'%0AMesaj: '+encodeURIComponent(f.msj.value.trim()):'');
-    window.open('https://wa.me/905388890560?text='+m,'_blank','noopener');
-  });
 })();
 </script>
 </body>
