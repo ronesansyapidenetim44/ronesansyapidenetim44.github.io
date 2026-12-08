@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-tema="kiremit">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -317,9 +317,9 @@ footer{background:#0a1220;border-top:2px solid var(--wood)}
 .insp .bld{filter:var(--bf)}
 @media (min-width:981px){.insp .bld{opacity:.58}}
 .insp .chk{background:rgba(0,0,0,.38)}
-html[data-tema="bordo"]{--navy:#4a1730;--navy-d:#2a0d1a;--navy-2:#6b2542;--velvet:#5a1d38;--cream:#f6ece2;--greige:#ecdccf;--wood:#3a1f1a;--hA:#5a1d38;--hB:#3a1224;--hC:#240a15;--bf:hue-rotate(130deg) saturate(.9)}
-html[data-tema="kiremit"]{--navy:#2b201b;--navy-d:#1a1311;--navy-2:#4a2f25;--velvet:#7a3522;--cream:#f7ede1;--greige:#edddc8;--wood:#4a2f25;--hA:#6b3020;--hB:#3a1c13;--hC:#1c0f0b;--bf:hue-rotate(185deg) saturate(1.1)}
-html[data-tema="yesil"]{--navy:#143428;--navy-d:#0a1d17;--navy-2:#245140;--velvet:#17382c;--cream:#f3efe4;--greige:#e5e2d1;--wood:#2b2a22;--hA:#1d4a39;--hB:#102b21;--hC:#08150f;--bf:hue-rotate(-95deg) saturate(.9)}
+html[data-tema="bordo"]{--navy:#4a1730;--navy-d:#2a0d1a;--navy-2:#6b2542;--velvet:#5a1d38;--cream:#f6ece2;--greige:#ecdccf;--wood:#3a1f1a;--hA:#5a1d38;--hB:#3a1224;--hC:#240a15;--bf:sepia(1) saturate(2.2) hue-rotate(-52deg)}
+html[data-tema="kiremit"]{--navy:#2b201b;--navy-d:#1a1311;--navy-2:#4a2f25;--velvet:#7a3522;--cream:#f7ede1;--greige:#edddc8;--wood:#4a2f25;--hA:#6b3020;--hB:#3a1c13;--hC:#1c0f0b;--bf:sepia(1) saturate(1.5) hue-rotate(-18deg)}
+html[data-tema="yesil"]{--navy:#143428;--navy-d:#0a1d17;--navy-2:#245140;--velvet:#17382c;--cream:#f3efe4;--greige:#e5e2d1;--wood:#2b2a22;--hA:#1d4a39;--hB:#102b21;--hC:#08150f;--bf:sepia(1) saturate(1.7) hue-rotate(58deg)}
 .tsw{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;display:flex;gap:6px;background:rgba(10,18,32,.92);padding:8px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .tsw button{border:0;border-radius:999px;padding:10px 16px;font:700 13.5px Manrope,sans-serif;color:#fff;cursor:pointer;background:rgba(255,255,255,.12)}
 .tsw button.on{background:#d9b567;color:#16233a}
@@ -658,6 +658,17 @@ html[data-tema="yesil"]{--navy:#143428;--navy-d:#0a1d17;--navy-2:#245140;--velve
   els.forEach(function(e){io.observe(e)});
   var st=document.getElementById('steps');
   new IntersectionObserver(function(en,o){en.forEach(function(x){if(x.isIntersecting){st.classList.add('in');o.disconnect()}})},{threshold:.3}).observe(st);
+})();
+</script>
+<script>
+(function(){
+  var ok=['lacivert','bordo','kiremit','yesil'],q=new URLSearchParams(location.search),t=q.get('tema'),KEY='ronesans-tema';
+  try{if(ok.indexOf(t)<0)t=localStorage.getItem(KEY)}catch(e){}
+  if(ok.indexOf(t)<0)t='kiremit';
+  function set(v){document.documentElement.setAttribute('data-tema',v);try{localStorage.setItem(KEY,v)}catch(e){}document.querySelectorAll('.tsw button').forEach(function(b){b.classList.toggle('on',b.dataset.t===v)})}
+  var w=document.createElement('div');w.className='tsw';
+  [['lacivert','Lacivert'],['bordo','Bordo'],['kiremit','Kiremit'],['yesil','Yeşil']].forEach(function(a){var b=document.createElement('button');b.textContent=a[1];b.dataset.t=a[0];b.onclick=function(){set(a[0])};w.appendChild(b)});
+  document.body.appendChild(w);set(t);
 })();
 </script>
 </body>
