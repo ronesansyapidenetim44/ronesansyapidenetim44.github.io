@@ -660,17 +660,5 @@ html[data-tema="yesil"]{--navy:#143428;--navy-d:#0a1d17;--navy-2:#245140;--velve
   new IntersectionObserver(function(en,o){en.forEach(function(x){if(x.isIntersecting){st.classList.add('in');o.disconnect()}})},{threshold:.3}).observe(st);
 })();
 </script>
-<script>
-(function(){
-  var q=new URLSearchParams(location.search),t=q.get('tema')||'';
-  var ok=['lacivert','bordo','kiremit','yesil'];
-  function set(v){document.documentElement.setAttribute('data-tema',v);document.querySelectorAll('.tsw button').forEach(function(b){b.classList.toggle('on',b.dataset.t===v)})}
-  if(ok.indexOf(t)<0&&!q.has('demo'))return;
-  if(ok.indexOf(t)<0)t='lacivert';
-  var w=document.createElement('div');w.className='tsw';
-  [['lacivert','Lacivert'],['bordo','Bordo'],['kiremit','Kiremit'],['yesil','Yeşil']].forEach(function(a){var b=document.createElement('button');b.textContent=a[1];b.dataset.t=a[0];b.onclick=function(){set(a[0])};w.appendChild(b)});
-  document.body.appendChild(w);set(t);
-})();
-</script>
 </body>
 </html>
