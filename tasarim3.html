@@ -40,14 +40,10 @@ h1{font-size:clamp(38px,5.2vw,68px);line-height:1.04;font-weight:800;letter-spac
 h1 em{font-style:normal;color:var(--gold)}
 .lead{margin-top:22px;font-size:17.5px;color:#cbbcae;max-width:440px}
 .cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
-.scene{position:absolute;left:66%;bottom:19vh;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.scene{position:absolute;left:66%;bottom:20vh;width:0;height:0;transform-style:preserve-3d;will-change:transform}
 .tw{position:absolute;left:0;bottom:0;width:0;height:0;transform-style:preserve-3d}
-.f{position:absolute;bottom:0;transform-style:flat;backface-visibility:hidden;
-  background-image:
-   linear-gradient(0deg,#1a0d09 0 8px,transparent 8px),
-   repeating-linear-gradient(90deg,rgba(236,150,104,.62) 0 9px,rgba(236,150,104,.14) 9px 10px,rgba(120,50,30,.55) 10px 19px);
-  background-size:100% 24px,100% 100%;background-position:bottom left,0 0;background-color:#3b1a10}
-.f.s0{filter:brightness(1.08)}.f.s1{filter:brightness(.62)}.f.s2{filter:brightness(.8)}.f.s3{filter:brightness(.5)}
+.f{position:absolute;bottom:0;transform-style:flat;backface-visibility:hidden;background-color:#3b1a10}
+.f.s0{filter:brightness(1.1)}.f.s1{filter:brightness(.7)}.f.s2{filter:brightness(.85)}.f.s3{filter:brightness(.55)}
 .cap{position:absolute;background:#5a2c1c;border:1px solid rgba(240,200,140,.5);backface-visibility:hidden}
 .slab-top{background:#2a1710 linear-gradient(rgba(241,230,218,.08) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(241,230,218,.08) 1px,transparent 1px) 0 0/40px 40px;border:1px solid rgba(217,181,103,.55)}
 .slab-f{background:#3a1f15}
@@ -73,51 +69,63 @@ section.s{padding:110px 0;border-top:1px solid var(--line)}
 .steps h3{font-size:19px;font-weight:700}
 .steps p{color:var(--mute);font-size:16px}
 /* hesaplayıcı: tek satır alanlar, büyük sonuç */
-.cf{display:grid;grid-template-columns:1.6fr .8fr .6fr;gap:36px;margin-bottom:12px}
+.cf{display:grid;grid-template-columns:1.6fr .8fr .6fr;gap:36px}
 .cf label{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:8px}
 .cf select,.cf input{width:100%;background:transparent;color:var(--ink);border:0;border-bottom:1.5px solid var(--line);padding:10px 0;font:inherit;font-size:18px;font-weight:600;outline:0;border-radius:0}
 .cf select:focus,.cf input:focus{border-color:var(--gold)}
 .cf option{background:#1a0f0b;color:#f1e6da}
 .cn{font-size:13.5px;color:var(--mute);margin-top:10px;max-width:760px}
-.res{margin-top:54px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.res{margin-top:44px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
 .res .k{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600}
-.res .v{font-size:clamp(44px,7vw,92px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--gold)}
+.res .v{font-size:clamp(40px,6vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--gold)}
 .res .kdv{font-size:14px;color:var(--mute)}
-.det{display:grid;grid-template-columns:repeat(4,auto);gap:10px 36px;font-size:14.5px;margin-top:26px;color:var(--mute)}
+.dt{margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+.dt summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);list-style:none}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:after{content:' +'}
+.dt[open] summary:after{content:' –'}
+.det{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:10px 44px;font-size:14.5px;margin-top:20px;color:var(--mute)}
 .det b{display:block;font-size:17px;color:var(--ink);font-weight:700;margin-top:2px}
 .note{margin-top:22px;font-size:13.5px;color:var(--mute);max-width:760px}
 /* hakkımızda */
 .ab{display:grid;grid-template-columns:1.1fr 1fr;gap:70px}
-.ab p{color:#cbbcae;font-size:18px;margin-top:18px}
+.ab p{color:#5b4a3f;font-size:18px;margin-top:18px}
 .vals>div{padding:22px 0;border-top:1px solid var(--line)}
 .vals>div:last-child{border-bottom:1px solid var(--line)}
 .vals h3{font-size:18px;font-weight:700}
 .vals p{margin:4px 0 0;font-size:15.5px;color:var(--mute)}
 /* iletişim */
-.tel{display:block;font-size:clamp(34px,6vw,72px);font-weight:800;letter-spacing:-.02em;color:var(--gold);line-height:1.1;margin:8px 0 6px}
-.tel2{color:var(--mute);font-size:18px;margin-bottom:46px}
-.tel2 a:hover{color:var(--gold)}
-.cg{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;padding-top:34px;border-top:1px solid var(--line)}
-.cg small{display:block;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc-l);font-weight:700;margin-bottom:10px}
-.cg p{color:#dccdbf}
-.cg a:hover{color:var(--gold)}
+.clist>div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.clist>div:last-child{border-bottom:1px solid var(--line)}
+.clist small{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc-l);font-weight:700;padding-top:6px}
+.clist .v{font-size:22px;font-weight:600;line-height:1.5;display:flex;flex-direction:column;gap:4px}
+.clist a:hover{color:var(--acc-l)}
 .cb{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
-footer{padding:26px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer{padding:26px 0;background:#120a07;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* açık renkli bölümler */
+section.s{background:#f6efe5;--ink:#2b1811;--mute:#7a695c;--line:rgba(43,24,17,.15);--acc-l:#a8482a;--gold:#a8482a;color:var(--ink);color-scheme:light;border-top:0}
+section.s .btn{background:#a8482a;border-color:#a8482a;color:#fff}
+section.s .btn:hover{background:#7f3419;border-color:#7f3419}
+section.s .btn.o{background:transparent;color:#2b1811;border-color:rgba(43,24,17,.4)}
+section.s .btn.o:hover{border-color:#a8482a;color:#a8482a;background:transparent}
+section.s+section.s{border-top:1px solid rgba(43,24,17,.12)}
+.cf option{background:#fff;color:#222}
+.cf select,.cf input{color:#2b1811}
 @media (max-width:900px){
  nav a:not(.btn){display:none}
  .copy{top:92px;transform:none;max-width:none;right:24px}
  h1{font-size:clamp(32px,9vw,46px)}
  .lead{font-size:16px}
  .cta{margin-top:20px}
- .scene{left:50%;bottom:11vh}
+ .scene{left:50%;bottom:9vh}
  .stg{bottom:4vh}.scrollhint{display:none}
  .rows>div{grid-template-columns:44px 1fr}.rows p{grid-column:2}
  .steps>div{grid-template-columns:44px 1fr}.steps p{grid-column:2}
  .cf{grid-template-columns:1fr;gap:26px}
  .det{grid-template-columns:1fr 1fr}
  .ab{grid-template-columns:1fr;gap:34px}
- .cg{grid-template-columns:1fr;gap:26px}
+ .clist>div{grid-template-columns:1fr;gap:6px}.clist .v{font-size:19px}
  section.s{padding:76px 0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -168,24 +176,25 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section class="s" id="hesapla"><div class="wrap">
-  <div class="sh"><h2>Yapınız için tahmini denetim bedeli.</h2><p>Yapı türünü ve alanı girin, rakam anında değişsin. Kesin teklif, projeniz incelendikten sonra verilir.</p></div>
+  <div class="sh"><h2>Tahmini denetim bedeli</h2><p>Yapı türünü ve alanı seçin, rakam anında değişir.</p></div>
   <form class="cf" onsubmit="return false" aria-label="Yapı denetim bedeli hesaplayıcı">
     <div><label for="cls">Yapı türü</label><select id="cls"></select></div>
-    <div><label for="area">İnşaat alanı (m²)</label><input id="area" type="number" inputmode="numeric" min="50" max="200000" step="10" value="1200"></div>
+    <div><label for="area">Alan (m²)</label><input id="area" type="number" inputmode="numeric" min="50" max="200000" step="10" value="1200"></div>
     <div><label for="dur">Süre</label><select id="dur"><option value="1">1 yıl</option><option value="2" selected>2 yıl</option><option value="3">3 yıl</option><option value="4">4 yıl</option><option value="5">5 yıl</option></select></div>
   </form>
-  <p class="cn">Yapı sınıfı onaylı projeye göre kesinleşir. Hesaplama 4708 sayılı Kanun ve Yapı Denetimi Uygulama Yönetmeliği esaslarına göre yapılır. Bodrum, zemin ve normal katların toplam kapalı alanını girin.</p>
   <div class="res" aria-live="polite">
-    <div><div class="k">Tahmini denetim bedeli</div><div class="v" id="out">–</div><div class="kdv">KDV hariç</div></div>
+    <div><div class="v" id="out">–</div><div class="kdv">KDV hariç · kesin bedel projenize göre sözleşmede belirlenir</div></div>
     <a class="btn" href="#iletisim">Kesin teklif isteyin</a>
   </div>
-  <div class="det">
-    <div>Yaklaşık yapı maliyeti<b id="o1">–</b></div>
-    <div>Uygulanan oran<b id="o2">–</b></div>
-    <div>KDV (%20)<b id="o3">–</b></div>
-    <div>Toplam (KDV dahil)<b id="o4">–</b></div>
-  </div>
-  <p class="note">Bu tutar bilgi amaçlı bir tahmindir. Kesin bedel; onaylı projelere, ruhsat bilgilerine ve imzalanan hizmet sözleşmesine göre belirlenir. 500 m² ve altı yapılarda oran daha yüksek olabilir.</p>
+  <details class="dt"><summary>Hesap ayrıntısı</summary>
+    <div class="det">
+      <div>Yaklaşık yapı maliyeti<b id="o1">–</b></div>
+      <div>Uygulanan oran<b id="o2">–</b></div>
+      <div>KDV (%20)<b id="o3">–</b></div>
+      <div>Toplam (KDV dahil)<b id="o4">–</b></div>
+    </div>
+    <p class="note">4708 sayılı Kanun ve Yapı Denetimi Uygulama Yönetmeliği esaslarına göre bilgi amaçlı tahmindir. Yapı sınıfı onaylı projeye göre kesinleşir. Alan: bodrum, zemin ve normal katların toplam kapalı alanı. 500 m² ve altı yapılarda oran daha yüksek olabilir.</p>
+  </details>
 </div></section>
 
 <section class="s" id="hakkimizda"><div class="wrap ab">
@@ -202,13 +211,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 </div></section>
 
 <section class="s" id="iletisim"><div class="wrap">
-  <div class="eyebrow">İletişim</div>
-  <a class="tel" href="tel:+905388890560">0538 889 05 60</a>
-  <div class="tel2"><a href="tel:+905446443634">0544 644 36 34</a> &nbsp;·&nbsp; <a href="tel:+905375427933">0537 542 79 33</a></div>
-  <div class="cg">
-    <div><small>Adres</small><p>Karakavak Mah. Bahçelievler Cad. No:11B<br>Yeşilyurt / Malatya</p></div>
-    <div><small>Çalışma saatleri</small><p>Pazartesi–Cumartesi<br>08:30–17:30 · Pazar kapalı</p></div>
-    <div><small>E-posta</small><p><a href="mailto:info@xn--rnesansyapdenetim-zzb44i.com.tr">info@rönesansyapıdenetim.com.tr</a><br>Teklif ve bilgi talepleriniz için</p></div>
+  <div class="sh"><h2>İletişim</h2></div>
+  <div class="clist">
+    <div><small>Telefon</small><div class="v"><a href="tel:+905388890560">0538 889 05 60</a><a href="tel:+905446443634">0544 644 36 34</a><a href="tel:+905375427933">0537 542 79 33</a></div></div>
+    <div><small>Adres</small><div class="v"><span>Karakavak Mah. Bahçelievler Cad. No:11B<br>Yeşilyurt / Malatya</span></div></div>
+    <div><small>Çalışma saatleri</small><div class="v"><span>Pazartesi–Cumartesi, 08:30–17:30<br>Pazar kapalı</span></div></div>
+    <div><small>E-posta</small><div class="v"><a href="mailto:info@xn--rnesansyapdenetim-zzb44i.com.tr">info@rönesansyapıdenetim.com.tr</a></div></div>
   </div>
   <div class="cb">
     <a class="btn" href="tel:+905388890560">Hemen arayın</a>
@@ -255,21 +263,49 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   var STAGES=['Temel ve zemin','Taşıyıcı sistem','Kat ve döşemeler','Çatı ve son kontrol'];
   var towers=[];
   function div(c,p){var e=document.createElement('div');e.className=c;p.appendChild(e);return e}
+  function rnd(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+  /* cam cephe dokusu: parlayan pencereler, söve çizgileri, hafif yansıma */
+  function tex(w,H,seed){
+    var k=2,c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(H*k);
+    var g=c.getContext('2d'),W=c.width,Hh=c.height;
+    var gr=g.createLinearGradient(0,0,0,Hh);gr.addColorStop(0,'#d98458');gr.addColorStop(.55,'#9a4a2c');gr.addColorStop(1,'#5a2616');
+    g.fillStyle=gr;g.fillRect(0,0,W,Hh);
+    var fh=26*k,cw=15*k,n=0;
+    for(var y=Hh-fh;y>-fh;y-=fh){
+      for(var x=3*k;x<W-3*k;x+=cw){
+        n++;var r=rnd(seed+n),lit=r<.5;
+        var wg=g.createLinearGradient(0,y+3*k,0,y+fh-5*k);
+        if(lit){wg.addColorStop(0,'#ffe6b8');wg.addColorStop(1,'#f3b872')}else{wg.addColorStop(0,'#5c2a1a');wg.addColorStop(1,'#3a170d')}
+        g.fillStyle=wg;g.fillRect(x,y+4*k,cw-4*k,fh-9*k);
+      }
+      g.fillStyle='rgba(40,16,8,.55)';g.fillRect(0,y+fh-3*k,W,3*k);
+    }
+    var gl=g.createLinearGradient(0,0,W,Hh*.5);gl.addColorStop(0,'rgba(255,255,255,.18)');gl.addColorStop(.5,'rgba(255,255,255,0)');gl.addColorStop(1,'rgba(255,255,255,.08)');
+    g.fillStyle=gl;g.fillRect(0,0,W,Hh);
+    return c.toDataURL('image/png');
+  }
+  var seedN=1;
   function build(x,z,w,d,H,start,slab){
     var t=div('tw',scene);t.style.transform='translate3d('+x+'px,0,'+z+'px)';
-    var faces=[],defs=[[0,0,w,'translateZ('+d/2+'px)'],[1,0,d,'rotateY(90deg) translateZ('+w/2+'px)'],[2,0,w,'rotateY(180deg) translateZ('+d/2+'px)'],[3,0,d,'rotateY(-90deg) translateZ('+w/2+'px)']];
-    defs.forEach(function(f){var e=div('f s'+f[0]+(slab?' slab-f':''),t);e.style.width=f[2]+'px';e.style.marginLeft=(-f[2]/2)+'px';e.style.transform=f[3];if(slab){e.style.backgroundImage='none'}faces.push(e)});
+    var faces=[],defs=[[0,w,'translateZ('+d/2+'px)'],[1,d,'rotateY(90deg) translateZ('+w/2+'px)'],[2,w,'rotateY(180deg) translateZ('+d/2+'px)'],[3,d,'rotateY(-90deg) translateZ('+w/2+'px)']];
+    defs.forEach(function(f){
+      var e=div('f s'+f[0]+(slab?' slab-f':''),t);e.style.width=f[1]+'px';e.style.marginLeft=(-f[1]/2)+'px';e.style.transform=f[2];
+      if(slab){e.style.backgroundImage='none'}else{e.style.backgroundImage='url('+tex(f[1],H,seedN*977+f[0]*131)+')';e.style.backgroundSize='100% '+H+'px';e.style.backgroundPosition='left bottom';e.style.backgroundRepeat='no-repeat'}
+      faces.push(e);
+    });
+    seedN++;
     var cw=div('tw',t),cap=div('cap'+(slab?' slab-top':''),cw);
     cap.style.cssText+='left:'+(-w/2)+'px;top:'+(-d/2)+'px;width:'+w+'px;height:'+d+'px;transform:rotateX(90deg)';
     towers.push({faces:faces,cw:cw,H:H,start:start,slab:slab});
   }
-  build(0,0,600,420,14,0,true);
-  build(-215,70,120,120,380,.08);
-  build(240,-70,130,130,470,.16);
-  build(0,0,170,170,600,0.02);
+  build(0,0,620,440,14,0,true);
+  build(-225,70,108,108,400,.08);
+  build(235,-70,120,120,500,.16);
+  build(0,0,150,150,640,0.02);
+  build(110,150,86,86,250,.24);
   function ease(t){return 1-Math.pow(1-t,2.2)}
   var s=1,mobile=false;
-  function size(){var W=innerWidth,Hh=innerHeight;mobile=W<900;s=Math.min(Hh/880,mobile?W/560:W/1300)}
+  function size(){var W=innerWidth,Hh=innerHeight;mobile=W<900;s=Math.min(Hh/960,mobile?W/800:W/1350)}
   size();addEventListener('resize',size);
   var lastS=-1;
   function frame(){
