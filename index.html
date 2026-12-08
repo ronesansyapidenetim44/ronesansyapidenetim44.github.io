@@ -311,6 +311,18 @@ footer{background:#0a1220;border-top:2px solid var(--wood)}
 .insp .bld{position:absolute;left:50%;bottom:0;height:100%;width:auto;transform:translateX(-44%);opacity:.92;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
 .insp .chk{position:absolute;right:0;top:50%;transform:translateY(-58%);width:250px;margin:0;z-index:3;background:rgba(15,26,44,.72)}
 }
+/* temalar: her oda kendi ana renkleri + altın üçüncü renk */
+:root{--hA:#1c2d4b;--hB:#121e33;--hC:#0d1627;--bf:none}
+.hero{background:linear-gradient(160deg,var(--hA) 0%,var(--hB) 55%,var(--hC) 100%)}
+.insp .bld{filter:var(--bf)}
+@media (min-width:981px){.insp .bld{opacity:.58}}
+.insp .chk{background:rgba(0,0,0,.38)}
+html[data-tema="bordo"]{--navy:#4a1730;--navy-d:#2a0d1a;--navy-2:#6b2542;--velvet:#5a1d38;--cream:#f6ece2;--greige:#ecdccf;--wood:#3a1f1a;--hA:#5a1d38;--hB:#3a1224;--hC:#240a15;--bf:hue-rotate(130deg) saturate(.9)}
+html[data-tema="kiremit"]{--navy:#2b201b;--navy-d:#1a1311;--navy-2:#4a2f25;--velvet:#7a3522;--cream:#f7ede1;--greige:#edddc8;--wood:#4a2f25;--hA:#6b3020;--hB:#3a1c13;--hC:#1c0f0b;--bf:hue-rotate(185deg) saturate(1.1)}
+html[data-tema="yesil"]{--navy:#143428;--navy-d:#0a1d17;--navy-2:#245140;--velvet:#17382c;--cream:#f3efe4;--greige:#e5e2d1;--wood:#2b2a22;--hA:#1d4a39;--hB:#102b21;--hC:#08150f;--bf:hue-rotate(-95deg) saturate(.9)}
+.tsw{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;display:flex;gap:6px;background:rgba(10,18,32,.92);padding:8px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tsw button{border:0;border-radius:999px;padding:10px 16px;font:700 13.5px Manrope,sans-serif;color:#fff;cursor:pointer;background:rgba(255,255,255,.12)}
+.tsw button.on{background:#d9b567;color:#16233a}
 </style>
 </head>
 <body>
@@ -646,6 +658,18 @@ footer{background:#0a1220;border-top:2px solid var(--wood)}
   els.forEach(function(e){io.observe(e)});
   var st=document.getElementById('steps');
   new IntersectionObserver(function(en,o){en.forEach(function(x){if(x.isIntersecting){st.classList.add('in');o.disconnect()}})},{threshold:.3}).observe(st);
+})();
+</script>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search),t=q.get('tema')||'';
+  var ok=['lacivert','bordo','kiremit','yesil'];
+  function set(v){document.documentElement.setAttribute('data-tema',v);document.querySelectorAll('.tsw button').forEach(function(b){b.classList.toggle('on',b.dataset.t===v)})}
+  if(ok.indexOf(t)<0&&!q.has('demo'))return;
+  if(ok.indexOf(t)<0)t='lacivert';
+  var w=document.createElement('div');w.className='tsw';
+  [['lacivert','Lacivert'],['bordo','Bordo'],['kiremit','Kiremit'],['yesil','Yeşil']].forEach(function(a){var b=document.createElement('button');b.textContent=a[1];b.dataset.t=a[0];b.onclick=function(){set(a[0])};w.appendChild(b)});
+  document.body.appendChild(w);set(t);
 })();
 </script>
 </body>
