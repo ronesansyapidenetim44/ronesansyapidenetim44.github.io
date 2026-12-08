@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.xn--rnesansyapdenetim-zzb44i.com.tr/sitemap.xml
