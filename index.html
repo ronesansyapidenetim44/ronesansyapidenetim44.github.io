@@ -315,11 +315,11 @@ footer{background:#0a1220;border-top:2px solid var(--wood)}
 :root{--hA:#1c2d4b;--hB:#121e33;--hC:#0d1627;--bf:none}
 .hero{background:linear-gradient(160deg,var(--hA) 0%,var(--hB) 55%,var(--hC) 100%)}
 .insp .bld{filter:var(--bf)}
-@media (min-width:981px){.insp .bld{opacity:.58}}
+@media (min-width:981px){.insp .bld{opacity:var(--bo,.58)}}
 .insp .chk{background:rgba(0,0,0,.38)}
-html[data-tema="bordo"]{--navy:#4a1730;--navy-d:#2a0d1a;--navy-2:#6b2542;--velvet:#5a1d38;--cream:#f6ece2;--greige:#ecdccf;--wood:#3a1f1a;--hA:#5a1d38;--hB:#3a1224;--hC:#240a15;--bf:sepia(1) saturate(2.2) hue-rotate(-52deg)}
-html[data-tema="kiremit"]{--navy:#2b201b;--navy-d:#1a1311;--navy-2:#4a2f25;--velvet:#7a3522;--cream:#f7ede1;--greige:#edddc8;--wood:#4a2f25;--hA:#6b3020;--hB:#3a1c13;--hC:#1c0f0b;--bf:sepia(1) saturate(1.5) hue-rotate(-18deg)}
-html[data-tema="yesil"]{--navy:#143428;--navy-d:#0a1d17;--navy-2:#245140;--velvet:#17382c;--cream:#f3efe4;--greige:#e5e2d1;--wood:#2b2a22;--hA:#1d4a39;--hB:#102b21;--hC:#08150f;--bf:sepia(1) saturate(1.7) hue-rotate(58deg)}
+html[data-tema="bordo"]{--navy:#4a1730;--navy-d:#2a0d1a;--navy-2:#6b2542;--velvet:#5a1d38;--cream:#f6ece2;--greige:#ecdccf;--wood:#3a1f1a;--hA:#5a1d38;--hB:#3a1224;--hC:#240a15;--bf:sepia(1) saturate(1.3) hue-rotate(-52deg) brightness(1.2) contrast(1.3);--bo:.75}
+html[data-tema="kiremit"]{--navy:#2b201b;--navy-d:#1a1311;--navy-2:#4a2f25;--velvet:#7a3522;--cream:#f7ede1;--greige:#edddc8;--wood:#4a2f25;--hA:#6b3020;--hB:#3a1c13;--hC:#1c0f0b;--bf:sepia(1) saturate(1.0) hue-rotate(-18deg) brightness(1.25) contrast(1.3);--bo:.75}
+html[data-tema="yesil"]{--navy:#143428;--navy-d:#0a1d17;--navy-2:#245140;--velvet:#17382c;--cream:#f3efe4;--greige:#e5e2d1;--wood:#2b2a22;--hA:#1d4a39;--hB:#102b21;--hC:#08150f;--bf:sepia(1) saturate(0.9) hue-rotate(58deg) brightness(1.25) contrast(1.3);--bo:.75}
 .tsw{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:99;display:flex;gap:6px;background:rgba(10,18,32,.92);padding:8px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
 .tsw button{border:0;border-radius:999px;padding:10px 16px;font:700 13.5px Manrope,sans-serif;color:#fff;cursor:pointer;background:rgba(255,255,255,.12)}
 .tsw button.on{background:#d9b567;color:#16233a}
