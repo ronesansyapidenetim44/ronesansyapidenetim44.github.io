@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="tr" data-tema="mermer">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Rönesans Yapı Denetim | Tasarım 4</title>
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* palet: lacivert kadife, bej keten, fırçalanmış altın */
+:root{--navy:#1d2945;--navy-d:#111a2f;--navy-2:#33476f;--velvet:#1f2d4d;--cream:#efe7da;--greige:#dccfbb;--hA:#2b3c62;--hB:#18233f;--hC:#0e1526;--brass:linear-gradient(100deg,#8d6b30 0%,#e3c47c 32%,#b88d43 58%,#f1dba2 80%,#a27b37 100%)}
+:root{--bg:#120a07;--bg2:#1a0f0b;--ink:#f1e6da;--mute:#a8978a;--line:rgba(241,230,218,.14);--acc:#c4623d;--acc-l:#e08a62;--gold:#d9b567}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{font-family:"Manrope",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* üst menü */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s}
+header.sc{background:color-mix(in srgb,var(--navy-d) 90%,transparent);backdrop-filter:blur(8px)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}
+.brand img{height:38px;width:auto;background:#fff;border-radius:6px;padding:3px;display:block}
+nav{display:flex;align-items:center;gap:28px;font-size:14.5px;font-weight:500;color:#dccdbf}
+nav a:not(.btn):hover{color:var(--gold)}
+.btn{display:inline-block;padding:13px 26px;font-weight:700;font-size:15px;border:1.5px solid #b88d43;background:var(--brass);color:#1a1408;transition:.2s;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.08)}
+.btn.o{background:transparent;color:var(--ink);border-color:rgba(241,230,218,.4)}
+.btn.o:hover{border-color:var(--gold);color:var(--gold)}
+nav .btn{padding:9px 20px;font-size:14px}
+/* kaydırınca yükselen bina */
+.story{height:340vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;perspective:1700px;background:radial-gradient(700px 420px at 68% 55%,rgba(217,181,103,.14),transparent 65%),linear-gradient(160deg,var(--hA) 0%,var(--hB) 55%,var(--hC) 100%)}
+.stage:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 7px,rgba(0,0,0,.14) 7px 16px);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 55%);mask-image:linear-gradient(90deg,transparent 0,#000 55%);pointer-events:none}
+.vein{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.copy{position:absolute;left:max(24px,calc((100vw - 1120px)/2 + 24px));top:50%;transform:translateY(-54%);z-index:5;max-width:520px;pointer-events:none}
+.copy>*{pointer-events:auto}
+.eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--acc-l);margin-bottom:22px}
+h1{font-size:clamp(38px,5.2vw,68px);line-height:1.04;font-weight:800;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--gold)}
+.lead{margin-top:22px;font-size:17.5px;color:#cbbcae;max-width:440px}
+.cta{margin-top:32px;display:flex;gap:14px;flex-wrap:wrap}
+.scene{position:absolute;left:66%;bottom:20vh;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.tw{position:absolute;left:0;bottom:0;width:0;height:0;transform-style:preserve-3d}
+.f{position:absolute;bottom:0;transform-style:flat;backface-visibility:hidden;background-color:#3b1a10}
+.f.s0{filter:brightness(1.1)}.f.s1{filter:brightness(.7)}.f.s2{filter:brightness(.85)}.f.s3{filter:brightness(.55)}
+.cap{position:absolute;background:var(--navy-2);border:1px solid rgba(240,200,140,.5);backface-visibility:hidden}
+.slab-top{background:var(--navy-d) linear-gradient(rgba(241,230,218,.08) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(241,230,218,.08) 1px,transparent 1px) 0 0/40px 40px;border:1px solid rgba(227,196,124,.7)}
+.slab-f{background:var(--navy)}
+.crane{position:absolute;width:3px;background:var(--gold);bottom:0;transform-origin:bottom}
+.stg{position:absolute;right:max(24px,calc((100vw - 1120px)/2 + 24px));bottom:4vh;z-index:5;text-align:right;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.stg b{display:block;margin-top:6px;font-size:22px;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:700;min-height:1.4em;transition:opacity .25s}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--gold);width:0;z-index:6}
+.scrollhint{position:absolute;left:max(24px,calc((100vw - 1120px)/2 + 24px));bottom:5vh;z-index:5;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);transition:opacity .3s}
+/* bölümler */
+section.s{padding:110px 0;border-top:1px solid var(--line)}
+.sh{max-width:680px;margin-bottom:56px}
+.sh h2{font-size:clamp(28px,3.4vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.02em}
+.sh p{margin-top:16px;color:var(--mute);font-size:17px}
+.rows>div{display:grid;grid-template-columns:70px 1.1fr 1.6fr;gap:20px;padding:26px 0;border-top:1px solid var(--line);align-items:baseline}
+.rows>div:last-child{border-bottom:1px solid var(--line)}
+.rows .n{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--acc-l)}
+.rows h3{font-size:20px;font-weight:700}
+.rows p{color:var(--mute);font-size:16px}
+.steps{display:flex;flex-direction:column}
+.steps>div{display:grid;grid-template-columns:70px 220px 1fr;gap:20px;padding:22px 0;border-top:1px solid var(--line);align-items:baseline}
+.steps>div:last-child{border-bottom:1px solid var(--line)}
+.steps .n{font-size:30px;font-weight:300;color:var(--acc-l);line-height:1}
+.steps h3{font-size:19px;font-weight:700}
+.steps p{color:var(--mute);font-size:16px}
+/* hesaplayıcı: tek satır alanlar, büyük sonuç */
+.cf{display:grid;grid-template-columns:1.6fr .8fr .6fr;gap:36px}
+.cf label{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:8px}
+.cf select,.cf input{width:100%;background:transparent;color:var(--ink);border:0;border-bottom:1.5px solid var(--line);padding:10px 0;font:inherit;font-size:18px;font-weight:600;outline:0;border-radius:0}
+.cf select:focus,.cf input:focus{border-color:var(--gold)}
+.cf option{background:#1a0f0b;color:#f1e6da}
+.cn{font-size:13.5px;color:var(--mute);margin-top:10px;max-width:760px}
+.res{margin-top:44px;display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.res .k{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.res .v{font-size:clamp(40px,6vw,76px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--gold)}
+.res .kdv{font-size:14px;color:var(--mute)}
+.dt{margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+.dt summary{cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);list-style:none}
+.dt summary::-webkit-details-marker{display:none}
+.dt summary:after{content:' +'}
+.dt[open] summary:after{content:' –'}
+.det{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:10px 44px;font-size:14.5px;margin-top:20px;color:var(--mute)}
+.det b{display:block;font-size:17px;color:var(--ink);font-weight:700;margin-top:2px}
+.note{margin-top:22px;font-size:13.5px;color:var(--mute);max-width:760px}
+/* hakkımızda */
+.ab{display:grid;grid-template-columns:1.1fr 1fr;gap:70px}
+.ab p{color:#5b4a3f;font-size:18px;margin-top:18px}
+.vals>div{padding:22px 0;border-top:1px solid var(--line)}
+.vals>div:last-child{border-bottom:1px solid var(--line)}
+.vals h3{font-size:18px;font-weight:700}
+.vals p{margin:4px 0 0;font-size:15.5px;color:var(--mute)}
+/* iletişim */
+.clist>div{display:grid;grid-template-columns:200px 1fr;gap:20px;padding:24px 0;border-top:1px solid var(--line);align-items:start}
+.clist>div:last-child{border-bottom:1px solid var(--line)}
+.clist small{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc-l);font-weight:700;padding-top:6px}
+.clist .v{font-size:22px;font-weight:600;line-height:1.5;display:flex;flex-direction:column;gap:4px}
+.clist a:hover{color:var(--acc-l)}
+.cb{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+footer{padding:26px 0;background:var(--hC);border-top:3px solid #b88d43;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+/* bölüm zeminleri: bej keten ve kadife lacivert bantlar */
+section.s{--ink:var(--navy-d);--mute:#6a6258;--line:rgba(60,48,36,.2);--acc-l:var(--velvet);--gold:var(--velvet);color:var(--ink);color-scheme:light;border-top:0;position:relative}
+section.s:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--brass);opacity:.9}
+.lin{background-image:repeating-linear-gradient(0deg,rgba(90,70,50,.04) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(90,70,50,.035) 0 1px,transparent 1px 3px)}
+#hizmetler{background-color:var(--cream)}
+#hesapla{background-color:var(--greige)}
+#hakkimizda{background-color:var(--cream)}
+section.s.dk{background:repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 7px,rgba(0,0,0,.12) 7px 16px),radial-gradient(900px 400px at 85% 0%,rgba(217,181,103,.16),transparent 60%),linear-gradient(165deg,var(--velvet) 0%,var(--navy-d) 100%);--ink:#f1e9dc;--mute:#cfc6b8;--line:rgba(255,255,255,.18);--acc-l:#e3c47c;--gold:#e3c47c;color:var(--ink);color-scheme:dark}
+section.s .btn{background:linear-gradient(160deg,var(--velvet),var(--navy-d));border-color:var(--navy-d);color:#f1e9dc}
+section.s .btn:hover{filter:brightness(1.25)}
+section.s .btn.o{background:transparent;color:var(--navy-d);border-color:rgba(30,40,70,.45)}
+section.s .btn.o:hover{border-color:var(--velvet);color:var(--velvet);background:transparent;filter:none}
+section.s.dk .btn{background:var(--brass);border-color:#b88d43;color:#1a1408}
+section.s.dk .btn.o{background:transparent;color:#f1e9dc;border-color:rgba(241,233,220,.45)}
+section.s.dk .btn.o:hover{border-color:#e3c47c;color:#e3c47c;background:transparent;filter:none}
+.res .v{background:linear-gradient(100deg,#7a5a24,#b88d43 45%,#7a5a24);-webkit-background-clip:text;background-clip:text;color:transparent}
+.cf option{background:#fff;color:#222}
+.cf select,.cf input{color:var(--ink)}
+.ab p{color:#4f463c}
+.sh h2{letter-spacing:-.02em}
+/* tema düğmeleri */
+.tsw{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99;display:flex;flex-wrap:wrap;justify-content:center;gap:6px;background:rgba(10,10,12,.88);padding:8px;border-radius:22px;max-width:calc(100vw - 20px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.tsw button{border:0;border-radius:999px;padding:9px 13px;font:700 13px Manrope,sans-serif;color:#fff;cursor:pointer;background:rgba(255,255,255,.14)}
+.tsw button.on{background:#d9b567;color:#201108}
+@media (max-width:900px){
+ nav a:not(.btn){display:none}
+ .copy{top:92px;transform:none;max-width:none;right:24px}
+ h1{font-size:clamp(32px,9vw,46px)}
+ .lead{font-size:16px}
+ .cta{margin-top:20px}
+ .scene{left:50%;bottom:9vh}
+ .stg{bottom:4vh}.scrollhint{display:none}
+ .rows>div{grid-template-columns:44px 1fr}.rows p{grid-column:2}
+ .steps>div{grid-template-columns:44px 1fr}.steps p{grid-column:2}
+ .cf{grid-template-columns:1fr;gap:26px}
+ .det{grid-template-columns:1fr 1fr}
+ .ab{grid-template-columns:1fr;gap:34px}
+ .clist>div{grid-template-columns:1fr;gap:6px}.clist .v{font-size:19px}
+ section.s{padding:76px 0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header id="hdr"><div class="wrap bar">
+  <a class="brand" href="#top"><img src="logo.jpg" alt="Rönesans Yapı Denetim logosu"><span>Rönesans Yapı Denetim</span></a>
+  <nav><a href="#hizmetler">Hizmetler</a><a href="#surec">Süreç</a><a href="#hesapla">Fiyat hesapla</a><a href="#hakkimizda">Hakkımızda</a><a class="btn" href="#iletisim">İletişim</a></nav>
+</div></header>
+
+<div class="story" id="top">
+  <div class="stage" id="stage">
+    <svg class="vein" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="#e3c47c" stroke-linecap="round"><path d="M-20 520C120 470 200 540 330 470S520 380 640 300 780 220 840 160" stroke-width="1.4" opacity=".28"/><path d="M-20 560C100 520 180 590 320 520S500 440 620 360 760 290 840 230" stroke-width=".8" opacity=".2"/><path d="M200 800C260 700 240 640 330 580S450 560 520 470" stroke-width="1" opacity=".16"/><path d="M330 470C360 420 340 380 400 330" stroke-width=".7" opacity=".22"/></g></svg>
+    <div class="copy">
+      <div class="eyebrow">Rönesans Yapı Denetim · Malatya</div>
+      <h1>Temelden teslime, <em>her aşamada</em> yanınızdayız.</h1>
+      <p class="lead">Projenin ilk kontrolünden yapı kullanma iznine kadar şantiyenizi bağımsız ve belgeli biçimde denetliyoruz.</p>
+      <div class="cta"><a class="btn" href="#iletisim">Teklif isteyin</a><a class="btn o" href="#hizmetler">Hizmetlerimiz</a></div>
+    </div>
+    <div class="scene" id="scene" aria-hidden="true"></div>
+    <div class="scrollhint" id="hint">Kaydırın · yapı yükselsin</div>
+    <div class="stg"><span id="stn">Aşama 01 / 04</span><b id="stt">Temel ve zemin</b></div>
+    <div class="prog" id="prog"></div>
+  </div>
+</div>
+
+<section class="s lin" id="hizmetler"><div class="wrap">
+  <div class="sh"><h2>Yapının her aşamasında yanınızdayız.</h2><p>4708 sayılı Yapı Denetimi Hakkında Kanun kapsamında, projeden iskâna kadar tüm süreci izler ve belgelendiririz.</p></div>
+  <div class="rows">
+    <div><span class="n">01</span><h3>Proje kontrolü</h3><p>Mimari, statik ve tesisat projelerinin yönetmeliklere ve deprem esaslarına uygunluğunu inşaata başlamadan önce kontrol ederiz.</p></div>
+    <div><span class="n">02</span><h3>Zemin ve temel denetimi</h3><p>Zemin etüdü sonuçlarının projeye doğru yansıtıldığını ve temelin projeye uygun yapıldığını yerinde denetleriz.</p></div>
+    <div><span class="n">03</span><h3>Şantiye denetimi</h3><p>Kalıp, donatı ve beton işlerini düzenli ziyaretlerle izler, uygunsuzlukları tutanakla kayıt altına alırız.</p></div>
+    <div><span class="n">04</span><h3>Beton ve çelik test takibi</h3><p>Numune alma, laboratuvar testleri ve sonuçların değerlendirilmesini takip eder, raporlarız.</p></div>
+    <div><span class="n">05</span><h3>Raporlama ve hakediş</h3><p>Denetim sürecinin tüm belgelerini düzenli tutar, yapı sahibine açık ve anlaşılır raporlar sunarız.</p></div>
+    <div><span class="n">06</span><h3>Yapı kullanma izni süreci</h3><p>Yapı tamamlandığında gerekli kontrolleri ve belgeleri hazırlayarak iskân sürecini hızlandırırız.</p></div>
+  </div>
+</div></section>
+
+<section class="s dk" id="surec"><div class="wrap">
+  <div class="sh"><h2>Nasıl çalışıyoruz?</h2><p>Beş adımda, başvurudan teslime kadar şeffaf bir süreç.</p></div>
+  <div class="steps">
+    <div><span class="n">1</span><h3>Görüşme</h3><p>Projenizi ve ihtiyaçlarınızı dinler, kapsamı netleştiririz.</p></div>
+    <div><span class="n">2</span><h3>Proje kontrolü</h3><p>Projeleri inceler, eksikleri inşaata başlamadan bildiririz.</p></div>
+    <div><span class="n">3</span><h3>Şantiye denetimi</h3><p>Yapım boyunca düzenli ziyaret ve tutanaklarla izleriz.</p></div>
+    <div><span class="n">4</span><h3>Test ve raporlama</h3><p>Numune sonuçlarını takip eder, raporları paylaşırız.</p></div>
+    <div><span class="n">5</span><h3>Teslim</h3><p>Belgeleri tamamlar, yapı kullanma izni sürecini yürütürüz.</p></div>
+  </div>
+</div></section>
+
+<section class="s lin" id="hesapla"><div class="wrap">
+  <div class="sh"><h2>Tahmini denetim bedeli</h2><p>Yapı türünü ve alanı seçin, rakam anında değişir.</p></div>
+  <form class="cf" onsubmit="return false" aria-label="Yapı denetim bedeli hesaplayıcı">
+    <div><label for="cls">Yapı türü</label><select id="cls"></select></div>
+    <div><label for="area">Alan (m²)</label><input id="area" type="number" inputmode="numeric" min="50" max="200000" step="10" value="1200"></div>
+    <div><label for="dur">Süre</label><select id="dur"><option value="1">1 yıl</option><option value="2" selected>2 yıl</option><option value="3">3 yıl</option><option value="4">4 yıl</option><option value="5">5 yıl</option></select></div>
+  </form>
+  <div class="res" aria-live="polite">
+    <div><div class="v" id="out">–</div><div class="kdv">KDV hariç · kesin bedel projenize göre sözleşmede belirlenir</div></div>
+    <a class="btn" href="#iletisim">Kesin teklif isteyin</a>
+  </div>
+  <details class="dt"><summary>Hesap ayrıntısı</summary>
+    <div class="det">
+      <div>Yaklaşık yapı maliyeti<b id="o1">–</b></div>
+      <div>Uygulanan oran<b id="o2">–</b></div>
+      <div>KDV (%20)<b id="o3">–</b></div>
+      <div>Toplam (KDV dahil)<b id="o4">–</b></div>
+    </div>
+    <p class="note">4708 sayılı Kanun ve Yapı Denetimi Uygulama Yönetmeliği esaslarına göre bilgi amaçlı tahmindir. Yapı sınıfı onaylı projeye göre kesinleşir. Alan: bodrum, zemin ve normal katların toplam kapalı alanı. 500 m² ve altı yapılarda oran daha yüksek olabilir.</p>
+  </details>
+</div></section>
+
+<section class="s lin" id="hakkimizda"><div class="wrap ab">
+  <div>
+    <div class="sh" style="margin-bottom:0"><h2>Güvenli yapı, doğru denetimle başlar.</h2></div>
+    <p>Rönesans Yapı Denetim, Malatya’da yapı sahiplerine ve müteahhitlere bağımsız, belgeli ve izlenebilir bir denetim hizmeti sunmak için kuruldu.</p>
+    <p>Çalışma biçimimiz basit: yaptığımız her kontrolü kayıt altına alır, gördüğümüz her eksikliği zamanında ve açıkça bildiririz.</p>
+  </div>
+  <div class="vals" style="align-self:end">
+    <div><h3>Bağımsızlık</h3><p>Denetimde tek ölçümüz proje ve mevzuattır.</p></div>
+    <div><h3>Kayıt ve izlenebilirlik</h3><p>Tutanak, rapor ve test sonuçları düzenli arşivlenir.</p></div>
+    <div><h3>Yerel bilgi</h3><p>Malatya’nın zemin koşullarını ve bölge uygulamalarını biliriz.</p></div>
+  </div>
+</div></section>
+
+<section class="s dk" id="iletisim"><div class="wrap">
+  <div class="sh"><h2>İletişim</h2></div>
+  <div class="clist">
+    <div><small>Telefon</small><div class="v"><a href="tel:+905388890560">0538 889 05 60</a><a href="tel:+905446443634">0544 644 36 34</a><a href="tel:+905375427933">0537 542 79 33</a></div></div>
+    <div><small>Adres</small><div class="v"><span>Karakavak Mah. Bahçelievler Cad. No:11B<br>Yeşilyurt / Malatya</span></div></div>
+    <div><small>Çalışma saatleri</small><div class="v"><span>Pazartesi–Cumartesi, 08:30–17:30<br>Pazar kapalı</span></div></div>
+    <div><small>E-posta</small><div class="v"><a href="mailto:info@xn--rnesansyapdenetim-zzb44i.com.tr">info@rönesansyapıdenetim.com.tr</a></div></div>
+  </div>
+  <div class="cb">
+    <a class="btn" href="tel:+905388890560">Hemen arayın</a>
+    <a class="btn o" href="https://wa.me/905388890560">WhatsApp ile yazın</a>
+    <a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=38.3383825,38.2593175">Yol tarifi al</a>
+  </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Rönesans Yapı Denetim. Tüm hakları saklıdır.</span><span>Yeşilyurt/Malatya</span></div></footer>
+
+<script>
+/* hesaplayıcı */
+(function(){
+  /* Güncelleme için: yönetmelik m.26 – grup birim maliyetleri (TL/m²) her yıl güncellenir; 2026: 5.000/15.000/25.000 × 1,2928 */
+  var CLASSES=[
+    ['3/A · Konut (3 kat ve altı), kreş',19392],
+    ['3/B · Apartman / çok katlı konut, iş merkezi, okul',19392],
+    ['3/C · Lise, öğrenci yurdu',19392],
+    ['4/A · AVM, fakülte binası',32320],
+    ['4/C · Hastane (200 yatak altı), adliye',32320],
+    ['1–2 · Depo, hangar, basit yapı',6464]
+  ];
+  var RATES={1:[1.75,1.50,1.25],2:[1.84,1.58,1.31],3:[1.93,1.65,1.38],4:[2.03,1.74,1.45],5:[2.13,1.82,1.52]};
+  function rate(area,d){return RATES[d][area<=1000?0:area<=50000?1:2]}
+  var cls=document.getElementById('cls'),area=document.getElementById('area'),dur=document.getElementById('dur');
+  CLASSES.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];cls.appendChild(o)});
+  var nf=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0});
+  function calc(){
+    var a=parseFloat(area.value)||0;if(a<=0)return;
+    var cost=a*CLASSES[cls.value][1],r=rate(a,+dur.value),fee=Math.round(cost*r/100/1000)*1000,raw=cost*r/100;
+    document.getElementById('out').textContent='≈ '+nf.format(fee)+' ₺';
+    document.getElementById('o1').textContent=nf.format(cost)+' ₺';
+    document.getElementById('o2').textContent='%'+String(r).replace('.',',');
+    document.getElementById('o3').textContent=nf.format(Math.round(raw*0.2/1000)*1000)+' ₺';
+    document.getElementById('o4').textContent=nf.format(Math.round(raw*1.2/1000)*1000)+' ₺';
+  }
+  ['input','change'].forEach(function(ev){[cls,area,dur].forEach(function(e){e.addEventListener(ev,calc)})});
+  calc();
+})();
+
+/* üç boyutlu bina: kaydırdıkça yükselir ve döner */
+(function(){
+  var scene=document.getElementById('scene'),story=document.getElementById('top'),hdr=document.getElementById('hdr');
+  var prog=document.getElementById('prog'),stn=document.getElementById('stn'),stt=document.getElementById('stt'),hint=document.getElementById('hint');
+  var STAGES=['Temel ve zemin','Taşıyıcı sistem','Kat ve döşemeler','Çatı ve son kontrol'];
+  var towers=[];
+  function div(c,p){var e=document.createElement('div');e.className=c;p.appendChild(e);return e}
+  function rnd(n){var x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)}
+  /* cam cephe dokusu: parlayan pencereler, söve çizgileri, hafif yansıma */
+  var PAL={kiremit:['#d98458','#9a4a2c','#5a2616'],mermer:['#8fa2cc','#4a5f8f','#1e2a47'],lacivert:['#4f72ad','#2c4676','#16233f'],bordo:['#b6506f','#6f2745','#3a1224'],yesil:['#3f8f6c','#25523f','#143428'],petrol:['#3d8ea4','#1f4857','#0e2a34'],antrasit:['#838c9b','#4b515d','#23272e'],civit:['#6f6ac4','#403b8c','#1f1d44']};
+  var pal=PAL.mermer;
+  function tex(w,H,seed){
+    var k=2,c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(H*k);
+    var g=c.getContext('2d'),W=c.width,Hh=c.height;
+    var gr=g.createLinearGradient(0,0,0,Hh);gr.addColorStop(0,pal[0]);gr.addColorStop(.55,pal[1]);gr.addColorStop(1,pal[2]);
+    g.fillStyle=gr;g.fillRect(0,0,W,Hh);
+    var fh=26*k,cw=15*k,n=0;
+    for(var y=Hh-fh;y>-fh;y-=fh){
+      for(var x=3*k;x<W-3*k;x+=cw){
+        n++;var r=rnd(seed+n),lit=r<.5;
+        var wg=g.createLinearGradient(0,y+3*k,0,y+fh-5*k);
+        if(lit){wg.addColorStop(0,'#ffe6b8');wg.addColorStop(1,'#f3b872')}else{wg.addColorStop(0,'rgba(0,0,0,.45)');wg.addColorStop(1,'rgba(0,0,0,.65)')}
+        g.fillStyle=wg;g.fillRect(x,y+4*k,cw-4*k,fh-9*k);
+      }
+      g.fillStyle='rgba(0,0,0,.4)';g.fillRect(0,y+fh-3*k,W,3*k);
+    }
+    var gl=g.createLinearGradient(0,0,W,Hh*.5);gl.addColorStop(0,'rgba(255,255,255,.18)');gl.addColorStop(.5,'rgba(255,255,255,0)');gl.addColorStop(1,'rgba(255,255,255,.08)');
+    g.fillStyle=gl;g.fillRect(0,0,W,Hh);
+    return c.toDataURL('image/png');
+  }
+  var seedN=1;
+  function build(x,z,w,d,H,start,slab){
+    var t=div('tw',scene);t.style.transform='translate3d('+x+'px,0,'+z+'px)';
+    var faces=[],defs=[[0,w,'translateZ('+d/2+'px)'],[1,d,'rotateY(90deg) translateZ('+w/2+'px)'],[2,w,'rotateY(180deg) translateZ('+d/2+'px)'],[3,d,'rotateY(-90deg) translateZ('+w/2+'px)']];
+    defs.forEach(function(f){
+      var e=div('f s'+f[0]+(slab?' slab-f':''),t);e.style.width=f[1]+'px';e.style.marginLeft=(-f[1]/2)+'px';e.style.transform=f[2];
+      if(slab){e.style.backgroundImage='none'}else{e.style.backgroundImage='url('+tex(f[1],H,seedN*977+f[0]*131)+')';e.style.backgroundSize='100% '+H+'px';e.style.backgroundPosition='left bottom';e.style.backgroundRepeat='no-repeat'}
+      e._d=[f[1],H,seedN*977+f[0]*131];faces.push(e);
+    });
+    seedN++;
+    var cw=div('tw',t),cap=div('cap'+(slab?' slab-top':''),cw);
+    cap.style.cssText+='left:'+(-w/2)+'px;top:'+(-d/2)+'px;width:'+w+'px;height:'+d+'px;transform:rotateX(90deg)';
+    towers.push({faces:faces,cw:cw,H:H,start:start,slab:slab});
+  }
+  build(0,0,620,440,14,0,true);
+  build(-225,70,108,108,400,.08);
+  build(235,-70,120,120,500,.16);
+  build(0,0,150,150,640,0.02);
+  build(110,150,86,86,250,.24);
+  function ease(t){return 1-Math.pow(1-t,2.2)}
+  window.__setPal=function(t){pal=PAL[t]||PAL.kiremit;towers.forEach(function(T){if(T.slab)return;T.faces.forEach(function(f){f.style.backgroundImage='url('+tex(f._d[0],f._d[1],f._d[2])+')'})})};
+  var s=1,mobile=false;
+  function size(){var W=innerWidth,Hh=innerHeight;mobile=W<900;s=Math.min(Hh/960,mobile?W/800:W/1350)}
+  size();addEventListener('resize',size);
+  var lastS=-1;
+  function frame(){
+    var r=story.getBoundingClientRect(),max=story.offsetHeight-innerHeight,P=Math.min(1,Math.max(0,-r.top/max));
+    if(P!==lastS||true){
+      towers.forEach(function(t){
+        var p=t.slab?1:Math.min(1,Math.max(0,(P-t.start)/(.82-t.start)));
+        var h=t.H*ease(p);
+        t.faces.forEach(function(f){f.style.height=h+'px'});
+        t.cw.style.transform='translateY('+(-h)+'px)';
+      });
+      var ry=-32+P*64,rx=20-P*6;
+      scene.style.transform='rotateX('+(-rx)+'deg) rotateY('+ry+'deg) scale('+s+')';
+      prog.style.width=(P*100)+'%';
+      var k=Math.min(3,Math.floor(P*4.0));
+      stn.textContent='Aşama 0'+(k+1)+' / 04';stt.textContent=STAGES[k];
+      hint.style.opacity=P>.04?0:1;
+      lastS=P;
+    }
+    hdr.classList.toggle('sc',scrollY>20);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+
+</script>
+</body>
+</html>
