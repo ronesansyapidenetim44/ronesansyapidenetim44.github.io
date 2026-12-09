@@ -72,7 +72,7 @@ section.s{padding:110px 0;border-top:1px solid var(--line)}
 .steps h3{font-size:19px;font-weight:700}
 .steps p{color:var(--mute);font-size:16px}
 /* hesaplayıcı: tek satır alanlar, büyük sonuç */
-.cf{display:grid;grid-template-columns:1.5fr .6fr 1.4fr .5fr;gap:32px}
+.cf{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 32px}
 .cf label{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:8px}
 .cf select,.cf input{width:100%;background:transparent;color:var(--ink);border:0;border-bottom:1.5px solid var(--line);padding:10px 0;font:inherit;font-size:18px;font-weight:600;outline:0;border-radius:0}
 .cf select:focus,.cf input:focus{border-color:var(--gold)}
@@ -89,6 +89,7 @@ section.s{padding:110px 0;border-top:1px solid var(--line)}
 .dt[open] summary:after{content:' –'}
 .det{display:grid;grid-template-columns:repeat(5,auto);justify-content:start;gap:10px 40px;font-size:14.5px;margin-top:20px;color:var(--mute)}
 .det b{display:block;font-size:17px;color:var(--ink);font-weight:700;margin-top:2px}
+.bk{margin-top:34px;border-top:1px solid var(--line)}.bk .r{display:flex;justify-content:space-between;gap:20px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px}.bk .r span{min-width:0}.bk .r small{display:block;color:var(--mute);font-size:13.5px;margin-top:2px}.bk .r b{font-size:19px;white-space:nowrap}.bk .tot{border-bottom:2px solid var(--gold)}.bk .tot b{font-size:22px}
 .note{margin-top:22px;font-size:13.5px;color:var(--mute);max-width:760px}
 /* hakkımızda */
 .ab{display:grid;grid-template-columns:1.1fr 1fr;gap:70px}
@@ -141,7 +142,7 @@ section.s.dk .btn.o:hover{border-color:#e3c47c;color:#e3c47c;background:transpar
  .stg{bottom:4vh}.scrollhint{display:none}
  .rows>div{grid-template-columns:44px 1fr}.rows p{grid-column:2}
  .steps>div{grid-template-columns:44px 1fr}.steps p{grid-column:2}
- .cf{grid-template-columns:1fr;gap:26px}
+ .cf{grid-template-columns:1fr;gap:22px}
  .det{grid-template-columns:1fr 1fr}.cf{gap:22px}
  .ab{grid-template-columns:1fr;gap:34px}
  .clist>div{grid-template-columns:1fr;gap:6px}.clist .v{font-size:19px}
@@ -200,25 +201,22 @@ section.s.dk .btn.o:hover{border-color:#e3c47c;color:#e3c47c;background:transpar
   <form class="cf" onsubmit="return false" aria-label="Yapı denetim bedeli hesaplayıcı">
     <div><label for="cls">Yapı türü</label><select id="cls"></select></div>
     <div><label for="area">Alan (m²)</label><input id="area" type="number" inputmode="numeric" min="50" max="200000" step="10" value="1200"></div>
-    <div><label for="loc">Yapı yeri</label><select id="loc"></select></div>
     <div><label for="dur">Süre</label><select id="dur"><option value="1">1 yıl</option><option value="2" selected>2 yıl</option><option value="3">3 yıl</option><option value="4">4 yıl</option><option value="5">5 yıl</option></select></div>
+    <div><label for="loc">Yapı yeri</label><select id="loc"></select></div>
+    <div><label for="tev">KDV</label><select id="tev"><option value="0">Tevkifatsız</option><option value="1">Tevkifatlı (9/10)</option></select></div>
   </form>
   <div class="res" aria-live="polite">
-    <div><div class="v" id="out">–</div><div class="kdv">KDV hariç · kesin bedel projenize göre sözleşmede belirlenir</div></div>
+    <div><div class="k">Denetim bedeli · KDV hariç</div><div class="v" id="out">–</div></div>
     <a class="btn" href="#iletisim">Kesin teklif isteyin</a>
   </div>
-  <details class="dt"><summary>Hesap ayrıntısı</summary>
-    <div class="det">
-      <div>Yaklaşık yapı maliyeti<b id="o1">–</b></div>
-      <div>Uygulanan oran<b id="o2">–</b></div>
-      <div>KDV (%20)<b id="o3">–</b></div>
-      <div>Toplam (KDV dahil)<b id="o4">–</b></div>
-      <div>Tevkifatlıysa ödenecek<b id="o5">–</b></div>
-    </div>
-    <p class="note" id="pay"></p>
-    <p class="note" id="small" style="display:none">500 m² ve altı yapılarda oran yönetmelikçe en fazla %3,5’e kadar artırılabilir; gerçek bedel bundan yüksek çıkabilir.</p>
-    <p class="note">KDV oranı %20’dir. Yapı denetim hizmetinde alıcı tevkifat uygulamakla yükümlüyse (kamu kurumları ve KDV tevkifatı yapmakla sorumlu alıcılar) KDV’nin 9/10’u alıcı tarafından vergi dairesine yatırılır, size yalnızca 1/10’u fatura edilir; son kutu bu durumda ödenecek toplamı gösterir. Bireysel yapı sahiplerinde genellikle tevkifat uygulanmaz. Hesap 4708 sayılı Kanun, Yapı Denetimi Uygulama Yönetmeliği m.26 ve 2026 birim maliyetleriyle yapılmış bilgi amaçlı tahmindir; kesin bedel onaylı projeye ve sözleşmeye göre belirlenir. Alan: bodrum, zemin ve normal katların toplam inşaat alanı. Taşıyıcı sistem laboratuvar deney giderleri bedele dahildir.</p>
-  </details>
+  <div class="bk">
+    <div class="r"><span>1. İnşaat alanı × birim maliyet<small id="b1s"></small></span><b id="b1">–</b></div>
+    <div class="r"><span>2. Denetim bedeli = yapı maliyeti × oran<small id="b2s"></small></span><b id="b2">–</b></div>
+    <div class="r"><span>3. KDV %20</span><b id="b3">–</b></div>
+    <div class="r tv" id="rtv"><span>4. Tevkifat: alıcı vergi dairesine yatırır (KDV’nin 9/10’u)</span><b id="b4">–</b></div>
+    <div class="r tot"><span id="b5l">Yapı sahibinin ödeyeceği toplam</span><b id="b5">–</b></div>
+  </div>
+  <p class="note">Yapı maliyeti yalnızca hesap tabanıdır, ödenmez. Ödenecek tutar denetim bedeli ve KDV’dir. Tevkifat; kamu kurumları ve KDV tevkifatı yapmakla sorumlu alıcılar için geçerlidir, bireysel yapı sahiplerinde genellikle uygulanmaz. <span id="pay"></span> <span id="small" style="display:none">500 m² ve altı yapılarda oran en fazla %3,5’e kadar çıkabilir.</span> 4708 sayılı Kanun, Yapı Denetimi Uygulama Yönetmeliği m.26 ve 2026 birim maliyetleriyle hesaplanan bilgi amaçlı tahmindir; kesin bedel sözleşmede belirlenir.</p>
 </div></section>
 
 <section class="s lin" id="hakkimizda"><div class="wrap ab">
@@ -276,18 +274,21 @@ section.s.dk .btn.o:hover{border-color:#e3c47c;color:#e3c47c;background:transpar
   var nf=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0});
   function calc(){
     var a=parseFloat(area.value)||0;if(a<=0)return;
-    var cost=a*CLASSES[cls.value][1],r=rate(a,+dur.value),k=LOC[loc.value][1],raw=cost*r/100*k;
-    var R=function(x){return nf.format(Math.round(x/100)*100)+' ₺'};
-    document.getElementById('out').textContent='≈ '+R(raw);
-    document.getElementById('o1').textContent=nf.format(cost)+' ₺';
-    document.getElementById('o2').textContent='%'+String(r).replace('.',',')+(k<1?' (indirimli)':'');
-    document.getElementById('o3').textContent=R(raw*0.2);
-    document.getElementById('o4').textContent=R(raw*1.2);
-    document.getElementById('o5').textContent=R(raw*1.02);
-    document.getElementById('pay').textContent=a<=3000?'Bedel peşin ödenir.':'Bedel taksitle ödenir: %10 ruhsat, %10 temel, %40 taşıyıcı sistem, %20 sıva, %15 tesisat ve kalan işler, %5 iş bitirme.';
-    document.getElementById('small').style.display=a<=500?'block':'none';
+    var u=CLASSES[cls.value][1],cost=a*u,r=rate(a,+dur.value),k=LOC[loc.value][1],raw=cost*r/100*k,tv=document.getElementById('tev').value==='1';
+    var R=function(x){return nf.format(Math.round(x/100)*100)+' ₺'},rs='%'+String(r).replace('.',',');
+    var set=function(i,t){document.getElementById(i).textContent=t};
+    set('out',R(raw));
+    set('b1',R(cost));set('b1s',nf.format(a)+' m² × '+nf.format(u)+' ₺/m²');
+    set('b2',R(raw));set('b2s',R(cost)+' × '+rs+(k<1?' × '+String(k).replace('.',',')+' (bölge indirimi)':''));
+    set('b3',R(raw*0.2));
+    document.getElementById('rtv').style.display=tv?'flex':'none';
+    set('b4',R(raw*0.18));
+    set('b5',R(tv?raw*1.02:raw*1.2));
+    set('b5l',tv?'Yapı sahibinin firmaya ödeyeceği toplam (denetim bedeli + KDV’nin 1/10’u)':'Yapı sahibinin ödeyeceği toplam (denetim bedeli + KDV)');
+    set('pay',a<=3000?'Bedel peşin ödenir.':'Bedel taksitle ödenir: %10 ruhsat, %10 temel, %40 taşıyıcı sistem, %20 sıva, %15 tesisat, %5 iş bitirme.');
+    document.getElementById('small').style.display=a<=500?'inline':'none';
   }
-  [cls,area,dur,loc].forEach(function(e){['input','change'].forEach(function(ev){e.addEventListener(ev,calc)})});
+  [cls,area,dur,loc,document.getElementById('tev')].forEach(function(e){['input','change'].forEach(function(ev){e.addEventListener(ev,calc)})});
   calc();
 })();
 
