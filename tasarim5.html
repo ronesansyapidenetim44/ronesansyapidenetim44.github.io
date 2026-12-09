@@ -72,7 +72,7 @@ section.s{padding:110px 0;border-top:1px solid var(--line)}
 .steps h3{font-size:19px;font-weight:700}
 .steps p{color:var(--mute);font-size:16px}
 /* hesaplayıcı: tek satır alanlar, büyük sonuç */
-.cf{display:grid;grid-template-columns:1.6fr .8fr .6fr;gap:36px}
+.cf{display:grid;grid-template-columns:1.5fr .6fr 1.4fr .5fr;gap:32px}
 .cf label{display:block;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:600;margin-bottom:8px}
 .cf select,.cf input{width:100%;background:transparent;color:var(--ink);border:0;border-bottom:1.5px solid var(--line);padding:10px 0;font:inherit;font-size:18px;font-weight:600;outline:0;border-radius:0}
 .cf select:focus,.cf input:focus{border-color:var(--gold)}
@@ -87,7 +87,7 @@ section.s{padding:110px 0;border-top:1px solid var(--line)}
 .dt summary::-webkit-details-marker{display:none}
 .dt summary:after{content:' +'}
 .dt[open] summary:after{content:' –'}
-.det{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:10px 44px;font-size:14.5px;margin-top:20px;color:var(--mute)}
+.det{display:grid;grid-template-columns:repeat(5,auto);justify-content:start;gap:10px 40px;font-size:14.5px;margin-top:20px;color:var(--mute)}
 .det b{display:block;font-size:17px;color:var(--ink);font-weight:700;margin-top:2px}
 .note{margin-top:22px;font-size:13.5px;color:var(--mute);max-width:760px}
 /* hakkımızda */
@@ -142,7 +142,7 @@ section.s.dk .btn.o:hover{border-color:#e3c47c;color:#e3c47c;background:transpar
  .rows>div{grid-template-columns:44px 1fr}.rows p{grid-column:2}
  .steps>div{grid-template-columns:44px 1fr}.steps p{grid-column:2}
  .cf{grid-template-columns:1fr;gap:26px}
- .det{grid-template-columns:1fr 1fr}
+ .det{grid-template-columns:1fr 1fr}.cf{gap:22px}
  .ab{grid-template-columns:1fr;gap:34px}
  .clist>div{grid-template-columns:1fr;gap:6px}.clist .v{font-size:19px}
  section.s{padding:76px 0}
@@ -200,6 +200,7 @@ section.s.dk .btn.o:hover{border-color:#e3c47c;color:#e3c47c;background:transpar
   <form class="cf" onsubmit="return false" aria-label="Yapı denetim bedeli hesaplayıcı">
     <div><label for="cls">Yapı türü</label><select id="cls"></select></div>
     <div><label for="area">Alan (m²)</label><input id="area" type="number" inputmode="numeric" min="50" max="200000" step="10" value="1200"></div>
+    <div><label for="loc">Yapı yeri</label><select id="loc"></select></div>
     <div><label for="dur">Süre</label><select id="dur"><option value="1">1 yıl</option><option value="2" selected>2 yıl</option><option value="3">3 yıl</option><option value="4">4 yıl</option><option value="5">5 yıl</option></select></div>
   </form>
   <div class="res" aria-live="polite">
@@ -212,8 +213,11 @@ section.s.dk .btn.o:hover{border-color:#e3c47c;color:#e3c47c;background:transpar
       <div>Uygulanan oran<b id="o2">–</b></div>
       <div>KDV (%20)<b id="o3">–</b></div>
       <div>Toplam (KDV dahil)<b id="o4">–</b></div>
+      <div>Tevkifatlıysa ödenecek<b id="o5">–</b></div>
     </div>
-    <p class="note">4708 sayılı Kanun ve Yapı Denetimi Uygulama Yönetmeliği esaslarına göre bilgi amaçlı tahmindir. Yapı sınıfı onaylı projeye göre kesinleşir. Alan: bodrum, zemin ve normal katların toplam kapalı alanı. 500 m² ve altı yapılarda oran daha yüksek olabilir.</p>
+    <p class="note" id="pay"></p>
+    <p class="note" id="small" style="display:none">500 m² ve altı yapılarda oran yönetmelikçe en fazla %3,5’e kadar artırılabilir; gerçek bedel bundan yüksek çıkabilir.</p>
+    <p class="note">KDV oranı %20’dir. Yapı denetim hizmetinde alıcı tevkifat uygulamakla yükümlüyse (kamu kurumları ve KDV tevkifatı yapmakla sorumlu alıcılar) KDV’nin 9/10’u alıcı tarafından vergi dairesine yatırılır, size yalnızca 1/10’u fatura edilir; son kutu bu durumda ödenecek toplamı gösterir. Bireysel yapı sahiplerinde genellikle tevkifat uygulanmaz. Hesap 4708 sayılı Kanun, Yapı Denetimi Uygulama Yönetmeliği m.26 ve 2026 birim maliyetleriyle yapılmış bilgi amaçlı tahmindir; kesin bedel onaylı projeye ve sözleşmeye göre belirlenir. Alan: bodrum, zemin ve normal katların toplam inşaat alanı. Taşıyıcı sistem laboratuvar deney giderleri bedele dahildir.</p>
   </details>
 </div></section>
 
@@ -249,30 +253,41 @@ section.s.dk .btn.o:hover{border-color:#e3c47c;color:#e3c47c;background:transpar
 <script>
 /* hesaplayıcı */
 (function(){
-  /* Güncelleme için: yönetmelik m.26 – grup birim maliyetleri (TL/m²) her yıl güncellenir; 2026: 5.000/15.000/25.000 × 1,2928 */
+  /* Güncelleme için: yönetmelik m.26 – grup birim maliyetleri (TL/m²) her yıl güncellenir; 2026: 5.000/15.000/25.000 × 1,2928 = 6.464/19.392/32.320 */
+  var G1=6464,G2=19392,G3=32320;
   var CLASSES=[
-    ['3/A · Konut (3 kat ve altı), kreş',19392],
-    ['3/B · Apartman / çok katlı konut, iş merkezi, okul',19392],
-    ['3/C · Lise, öğrenci yurdu',19392],
-    ['4/A · AVM, fakülte binası',32320],
-    ['4/C · Hastane (200 yatak altı), adliye',32320],
-    ['1–2 · Depo, hangar, basit yapı',6464]
+    ['Konut, apartman',G2],
+    ['Yüksek konut (30,50 m üstü)',G3],
+    ['Kreş, ilk ve ortaokul',G2],
+    ['Lise, öğrenci yurdu',G2],
+    ['İş merkezi',G2],
+    ['Alışveriş merkezi (AVM)',G3],
+    ['Hastane',G3],
+    ['Fakülte, adliye',G3],
+    ['Depo, hangar (genel amaçlı)',G1]
   ];
+  var LOC=[['Normal parsel',1],['Endüstri Bölgesi (%20 indirim)',.8],['OSB, teknoloji bölgesi, serbest bölge, sanayi sitesi (%35 indirim)',.65]];
   var RATES={1:[1.75,1.50,1.25],2:[1.84,1.58,1.31],3:[1.93,1.65,1.38],4:[2.03,1.74,1.45],5:[2.13,1.82,1.52]};
   function rate(area,d){return RATES[d][area<=1000?0:area<=50000?1:2]}
+  var loc=document.getElementById('loc');
+  LOC.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];loc.appendChild(o)});
   var cls=document.getElementById('cls'),area=document.getElementById('area'),dur=document.getElementById('dur');
   CLASSES.forEach(function(c,i){var o=document.createElement('option');o.value=i;o.textContent=c[0];cls.appendChild(o)});
   var nf=new Intl.NumberFormat('tr-TR',{maximumFractionDigits:0});
   function calc(){
     var a=parseFloat(area.value)||0;if(a<=0)return;
-    var cost=a*CLASSES[cls.value][1],r=rate(a,+dur.value),fee=Math.round(cost*r/100/1000)*1000,raw=cost*r/100;
-    document.getElementById('out').textContent='≈ '+nf.format(fee)+' ₺';
+    var cost=a*CLASSES[cls.value][1],r=rate(a,+dur.value),k=LOC[loc.value][1],raw=cost*r/100*k;
+    var R=function(x){return nf.format(Math.round(x/100)*100)+' ₺'};
+    document.getElementById('out').textContent='≈ '+R(raw);
     document.getElementById('o1').textContent=nf.format(cost)+' ₺';
-    document.getElementById('o2').textContent='%'+String(r).replace('.',',');
-    document.getElementById('o3').textContent=nf.format(Math.round(raw*0.2/1000)*1000)+' ₺';
-    document.getElementById('o4').textContent=nf.format(Math.round(raw*1.2/1000)*1000)+' ₺';
+    document.getElementById('o2').textContent='%'+String(r).replace('.',',')+(k<1?' (indirimli)':'');
+    document.getElementById('o3').textContent=R(raw*0.2);
+    document.getElementById('o4').textContent=R(raw*1.2);
+    document.getElementById('o5').textContent=R(raw*1.02);
+    document.getElementById('pay').textContent=a<=3000?'Bedel peşin ödenir.':'Bedel taksitle ödenir: %10 ruhsat, %10 temel, %40 taşıyıcı sistem, %20 sıva, %15 tesisat ve kalan işler, %5 iş bitirme.';
+    document.getElementById('small').style.display=a<=500?'block':'none';
   }
-  ['input','change'].forEach(function(ev){[cls,area,dur].forEach(function(e){e.addEventListener(ev,calc)})});
+  [cls,area,dur,loc].forEach(function(e){['input','change'].forEach(function(ev){e.addEventListener(ev,calc)})});
   calc();
 })();
 
