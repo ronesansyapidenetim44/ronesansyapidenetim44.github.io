@@ -181,12 +181,37 @@ section.s.dk .btn.o:hover{border-color:#e3c47c;color:#e3c47c;background:transpar
  section.s{padding:76px 0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.menu-btn{display:none;background:none;border:1.5px solid rgba(241,230,218,.4);color:#f1e6da;width:42px;height:42px;font-size:20px;cursor:pointer;margin-left:12px}
+.mb{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--navy-d);border-top:2px solid #b88d43}
+.mb a{flex:1;text-align:center;padding:14px 4px;font-weight:700;font-size:14px;color:#f1e6da}
+.mb a+a{border-left:1px solid rgba(241,230,218,.18)}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq details:first-child{border-top:1px solid var(--line)}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:24px;line-height:1;color:var(--velvet)}
+.faq details[open] summary:after{content:"–"}
+.faq p{margin-top:12px;color:var(--mute);max-width:760px}
+.mapw{margin-top:40px;border:1px solid rgba(241,233,220,.25);height:320px}
+.mapw iframe{width:100%;height:100%;border:0}
+footer .fl{display:flex;gap:20px;flex-wrap:wrap}
+footer a:hover{color:#e3c47c}
+@media (max-width:900px){
+ .menu-btn{display:block}
+ .bar nav{margin-left:auto}
+ nav.open{position:absolute;top:68px;left:0;right:0;background:var(--navy-d);flex-direction:column;align-items:stretch;gap:0;padding:8px 24px 20px}
+ nav.open a:not(.btn){display:block;padding:14px 0;border-bottom:1px solid rgba(241,230,218,.15)}
+ nav.open .btn{margin-top:14px;text-align:center}
+ .mb{display:flex}
+ body{padding-bottom:52px}
+ .mapw{height:260px}
+}
 </style>
 </head>
 <body>
 <header id="hdr"><div class="wrap bar">
   <a class="brand" href="#top"><img src="logo.jpg" alt="Rönesans Yapı Denetim logosu"><span>Rönesans Yapı Denetim</span></a>
-  <nav><a href="#hizmetler">Hizmetler</a><a href="#surec">Süreç</a><a href="#hesapla">Fiyat hesapla</a><a href="#hakkimizda">Hakkımızda</a><a class="btn" href="#iletisim">İletişim</a></nav>
+  <nav><a href="#hizmetler">Hizmetler</a><a href="#surec">Süreç</a><a href="#hesapla">Fiyat hesapla</a><a href="#hakkimizda">Hakkımızda</a><a href="#sss">SSS</a><a class="btn" href="#iletisim">İletişim</a></nav><button class="menu-btn" id="mbtn" type="button" aria-label="Menüyü aç" aria-expanded="false">☰</button>
 </div></header>
 
 <div class="story" id="top">
@@ -262,6 +287,17 @@ section.s.dk .btn.o:hover{border-color:#e3c47c;color:#e3c47c;background:transpar
   </div>
 </div></section>
 
+<section class="s lin" id="sss"><div class="wrap">
+  <div class="sh"><h2>Sık Sorulan Sorular</h2></div>
+  <div class="faq">
+    <details><summary>Yapı denetim hizmeti almak zorunlu mu?</summary><p>Yapı Denetimi Hakkında Kanun kapsamındaki yapılarda yapı denetim hizmeti almak zorunludur. Projenizin kapsama girip girmediğini bize sorabilirsiniz.</p></details>
+    <details><summary>Denetim hangi aşamaları kapsar?</summary><p>Proje kontrolü, zemin etüdü ve temel, taşıyıcı sistem ve beton dökümü, numune ve laboratuvar takibi, hakediş ve seviye tespiti ile iş bitirme ve yapı kullanma izni süreçlerini takip ederiz.</p></details>
+    <details><summary>Denetim bedeli nasıl belirlenir?</summary><p>Sitedeki hesaplayıcı tahmini bir değer verir. Kesin bedel, projenizin bilgileriyle yapılan görüşmede netleşir.</p></details>
+    <details><summary>Teklifi nasıl alabilirim?</summary><p>Telefon, WhatsApp veya e-posta ile ulaşabilirsiniz. Proje bilgilerinizi ilettiğinizde size dönüş yaparız.</p></details>
+    <details><summary>Çalışma saatleriniz nedir?</summary><p>Pazartesi–Cumartesi, 08:30–17:30. Pazar günleri kapalıyız.</p></details>
+  </div>
+</div></section>
+
 <section class="s dk" id="iletisim"><div class="wrap">
   <div class="sh sm"><h2>İletişim</h2></div>
   <div class="clist">
@@ -275,8 +311,11 @@ section.s.dk .btn.o:hover{border-color:#e3c47c;color:#e3c47c;background:transpar
     <a class="btn o" href="https://wa.me/905388890560">WhatsApp ile yazın</a>
     <a class="btn o" href="https://www.google.com/maps/search/?api=1&amp;query=38.3383825,38.2593175">Yol tarifi al</a>
   </div>
+  <div class="mapw"><iframe title="Rönesans Yapı Denetim konumu" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=38.3383825,38.2593175&z=16&output=embed"></iframe></div>
 </div></section>
-<footer><div class="wrap"><span>© 2026 Rönesans Yapı Denetim. Tüm hakları saklıdır.</span><span>Yeşilyurt/Malatya</span></div></footer>
+<footer><div class="wrap"><span>© 2026 Rönesans Yapı Denetim. Tüm hakları saklıdır.</span><span class="fl"><a href="https://www.linkedin.com/company/145582394" target="_blank" rel="noopener">LinkedIn</a><a href="https://g.page/r/CRyYJ5T3L5dhEBM/review" target="_blank" rel="noopener">Google’da değerlendirin</a><a href="#top">Yukarı çık</a></span></div></footer>
+<div class="mb"><a href="tel:+905388890560">Ara</a><a href="https://wa.me/905388890560">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=38.3383825,38.2593175">Yol tarifi</a></div>
+<script>(function(){var b=document.getElementById("mbtn"),n=document.querySelector("header nav");if(!b||!n)return;b.addEventListener("click",function(){var o=n.classList.toggle("open");b.setAttribute("aria-expanded",o);b.textContent=o?"✕":"☰"});n.addEventListener("click",function(e){if(e.target.closest("a")){n.classList.remove("open");b.setAttribute("aria-expanded","false");b.textContent="☰"}})})();</script>
 
 <script>
 /* hesaplayıcı */
